@@ -1524,10 +1524,15 @@
         linear-gradient(180deg, transparent 0%, rgba(13,11,10,0.85) 18%, #14110e 55%, var(--bg) 100%);
     }
     .hs-scene {
-      position: absolute; right: -7vw; bottom: 3%;
-      width: min(62vw, 1120px); aspect-ratio: 4 / 3;
-      -webkit-mask-image: radial-gradient(64% 70% at 62% 58%, #000 42%, transparent 88%);
-              mask-image: radial-gradient(64% 70% at 62% 58%, #000 42%, transparent 88%);
+      --hs-w: min(50vw, 860px);
+      position: absolute; top: calc(50% - var(--hs-w) * 0.375 + 24px);
+      right: calc(max(0px, (100vw - var(--max-w)) / 2 - 90px) - var(--hs-w) * 0.1);
+      width: var(--hs-w); aspect-ratio: 4 / 3;
+      /* soft spotlight, feathered to zero at every edge of the box so no seam shows */
+      -webkit-mask-image: radial-gradient(64% 70% at 58% 58%, #000 46%, transparent 90%), linear-gradient(90deg, transparent 0%, #000 14%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%, #000 93%, transparent 100%);
+      -webkit-mask-composite: source-in, source-in;
+              mask-image: radial-gradient(64% 70% at 58% 58%, #000 46%, transparent 90%), linear-gradient(90deg, transparent 0%, #000 14%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%, #000 93%, transparent 100%);
+              mask-composite: intersect;
     }
     .hs-layer { position: absolute; inset: 0; will-change: transform; }
     .hs-layer img, .hs-layer { display: block; width: 100%; height: 100%; }
