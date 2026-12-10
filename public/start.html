@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tally — Human approval for AI spending. Your card is the key.</title>
-  <meta name="description" content="AI agents spend money now. Tally proves a human approved it. Tap your card to give an agent a capped, revocable budget and a verifiable on-chain identity. No seed phrase. Built on Solana." />
+  <title>Tally · Your bank card is the key</title>
+  <meta name="description" content="A Solana wallet with no seed phrase kept on your phone. Sign with your fingerprint and a tap of your bank card, or with Sigly, our hardware signer. Android, Solana mainnet." />
 
   <!-- Open Graph (Facebook, Discord, LinkedIn, Telegram) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tally.lll.mk/start.html" />
-  <meta property="og:title" content="Tally — Your card is the key." />
-  <meta property="og:description" content="AI agents spend money now. Tally proves a human approved it. Tap your card, no passwords, no seed phrase. x402 live on mainnet." />
+  <meta property="og:title" content="Tally · Your bank card is the key" />
+  <meta property="og:description" content="A Solana wallet with no seed phrase kept on your phone. Sign with your fingerprint and a tap of your bank card, or with Sigly, our hardware signer. Android, Solana mainnet." />
   <meta property="og:image" content="https://tally.lll.mk/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -19,13 +19,13 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@tallyvault" />
-  <meta name="twitter:title" content="Tally — Your card is the key." />
-  <meta name="twitter:description" content="A Solana wallet where any contactless card is the signing key. Tap your card, no passwords, no keys. x402 live on mainnet." />
+  <meta name="twitter:title" content="Tally · Your bank card is the key" />
+  <meta name="twitter:description" content="A Solana wallet with no seed phrase kept on your phone. Sign with your fingerprint and a tap of your bank card, or with Sigly, our hardware signer. Android, Solana mainnet." />
   <meta name="twitter:image" content="https://tally.lll.mk/og-image.png" />
 
   <!-- SEO -->
   <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="Solana wallet, NFC, x402, AI agents, hardware wallet, bank card, signing key, crypto, USDC" />
+  <meta name="keywords" content="Solana wallet, hardware wallet, hardware signer, Sigly, NFC, bank card, post-quantum, Falcon-512, Jupiter, USDC" />
   <link rel="canonical" href="https://tally.lll.mk/start.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1427,6 +1427,68 @@
       .curl-block { font-size: 0.72rem; }
       .section-heading { font-size: 1.5rem; }
     }
+      /* ---- 1.18.0 sections ---- */
+    .hero-blurb a, .sigly-copy a { color: var(--green); text-underline-offset: 3px; }
+    .screens-section {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      padding: 56px 0 72px; align-items: start;
+    }
+    .screen { margin: 0; }
+    .screen img {
+      display: block; width: 100%; height: auto; border-radius: 22px;
+      border: 1px solid var(--border-ui); background: #000;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .screen-raised { margin-top: -28px; }
+    .screen-raised img { border-color: var(--border); box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 40px var(--green-dim); }
+    .screen figcaption {
+      margin-top: 16px; font-size: 0.86rem; color: var(--text-body); line-height: 1.5;
+    }
+    .screen figcaption span { font-family: var(--mono); color: var(--green); font-size: 0.72rem; margin-right: 6px; }
+
+    .sigly-section {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; padding: 72px 0; align-items: start;
+    }
+    .sigly-heading {
+      font-family: var(--display); color: var(--text); font-weight: 800;
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; margin: 6px 0 20px;
+    }
+    .sigly-copy p { margin-bottom: 14px; max-width: 44ch; }
+    .sigly-specs { list-style: none; border-top: 1px solid var(--border); }
+    .sigly-specs li {
+      display: grid; grid-template-columns: 128px 1fr; gap: 16px;
+      padding: 16px 0; border-bottom: 1px solid var(--border-dim);
+    }
+    .spec-k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); padding-top: 3px; }
+    .spec-v { color: var(--text-body); font-size: 0.94rem; }
+
+    .why-section { padding: 72px 0; }
+    .why-body { max-width: 680px; }
+    .why-body p { margin-bottom: 16px; }
+    .why-body strong { color: var(--text); font-weight: 600; }
+    .why-lead { font-family: var(--display); color: var(--text); font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.45; }
+
+    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .reveal:nth-child(2) { transition-delay: 90ms; }
+    .js .reveal:nth-child(3) { transition-delay: 180ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 760px) {
+      .screens-section {
+        grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory;
+        gap: 16px; padding: 40px 20px 48px; margin: 0 -20px; scrollbar-width: none;
+      }
+      .screens-section::-webkit-scrollbar { display: none; }
+      .screen { scroll-snap-align: center; }
+      .screen-raised { margin-top: 0; }
+      .sigly-section { grid-template-columns: 1fr; gap: 28px; padding: 56px 0; }
+      .sigly-specs li { grid-template-columns: 1fr; gap: 4px; }
+      .why-section { padding: 56px 0; }
+    }
+
   </style>
 </head>
 <body>
@@ -1443,14 +1505,14 @@
       <a class="nav-link" href="#devlog">Dev log</a>
       <a class="nav-link" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo Video ↗</a>
       <a class="nav-link" href="/deck.html" target="_blank">Deck ↗</a>
-      <a class="nav-link nav-link-highlight" href="/integration.html">Integration</a>
+      <a class="nav-link nav-link-highlight" href="#sigly">Sigly</a>
       <div class="nav-dropdown" id="navDownloadDropdown">
         <button class="nav-dropdown-toggle nav-link-highlight" onclick="toggleNavDropdown()">
           Download
           <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="nav-dropdown-menu">
-          <span class="nav-dropdown-item-sub" style="color: var(--green); letter-spacing: 1px; text-transform: uppercase; font-family: var(--mono); border-bottom: 1px solid var(--border-dim); padding-bottom: 9px; margin-bottom: 4px;">Latest build · v1.17.1</span>
+          <span class="nav-dropdown-item-sub" style="color: var(--green); letter-spacing: 1px; text-transform: uppercase; font-family: var(--mono); border-bottom: 1px solid var(--border-dim); padding-bottom: 9px; margin-bottom: 4px;">Latest build · v1.18.0</span>
           <a class="nav-dropdown-item" href="/api/download/android">Android APK ↓</a>
           <span class="nav-dropdown-item-sub">A contactless Visa/Mastercard, or a blank NTAG215 NFC tag.</span>
           <a class="nav-dropdown-item" href="/api/download/android-mock">Android Mock ↓</a>
@@ -1472,7 +1534,7 @@
       <a class="nav-link" href="#devlog">Dev log</a>
       <a class="nav-link" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo Video ↗</a>
       <a class="nav-link" href="/deck.html" target="_blank">Deck ↗</a>
-      <a class="nav-link" href="/integration.html">Integration</a>
+      <a class="nav-link" href="#sigly">Sigly</a>
       <a class="nav-link" href="#waitlist" data-waitlist-trigger>Waitlist ↓</a>
       <a class="nav-link" href="/api/download/android">Android APK ↓</a>
       <a class="nav-link" href="/api/download/android-mock">Android Mock ↓</a>
@@ -1483,17 +1545,13 @@
 
   <!-- UPDATE NOTICE -->
   <div class="update-notice">
-    <span class="update-notice-tag">⚠ v1.17.1 is live</span>
+    <span class="update-notice-tag">⚠ v1.18.0 is live</span>
     <span>
       <strong>Back up your 24-word recovery phrase first.</strong> On v1.7.0 or later? This installs right over it,
       <strong>same vault, no restore needed. Do not uninstall</strong>: that deletes half of your key.
-      After the update Tally asks for your own <strong>free Helius key</strong> once (make one at dashboard.helius.dev).
       <strong>Stay on the same variant</strong>: a vault made in the Mock app only opens in the Mock app.
-      Private receive balances come back after <strong>Sweep all private</strong>.
-      Tally now <strong>starts on mainnet</strong>: if you never picked a network, your devnet funds are
-      still there under Settings, Network.
-      Coming from a version <strong>before v1.7.0</strong>? Restore from your phrase once, and sweep older
-      personal and burner wallets to your main vault before updating.
+      Agent features are gone in this version. If you used them, open <strong>Settings, Legacy features</strong>
+      to revoke old budgets and sweep old sub-wallets back to your vault.
       <a href="#devlog">Details in the dev log</a>.
     </span>
   </div>
@@ -1506,17 +1564,15 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-left">
-        <div class="hero-tag">Mobile App · Solana Mainnet · NFC · x402 · Agent Identity</div>
+        <div class="hero-tag">Android · Solana Mainnet · NFC · Sigly hardware signer</div>
         <h1 class="hero-headline">
-          AI spends.<br>
-          You approve.
+          Your bank card<br>is the <em>key.</em>
         </h1>
-        <p class="hero-subline">The human-approval layer for agentic spending on Solana. Your card is the key.</p>
+        <p class="hero-subline">Tap any contactless card, add your fingerprint, sign. Or approve on Sigly, our own hardware signer. Either way, no seed phrase lives on your phone.</p>
         <div class="hero-blurb">
-          <p>Tally turns the contactless card already in your pocket into a hardware key for a Solana wallet. It reads the card over NFC, runs it through Argon2id with your biometric, and derives the signing key in RAM for under 500ms before wiping it. No seed phrase exists anywhere. Live on Android today, iOS in development.</p>
-          <p>AI agents can pay for things on their own now, and that creates a question nobody had to ask before: how do you prove a human actually approved what an agent spends? Hand an agent your keys and it can drain everything. Give it a software spending limit and you are trusting code that can be bugged, bypassed, or prompt-injected. Neither one is proof.</p>
-          <p>Tally makes approval physical. Name an agent, set a cap and an expiry, tap your card once. The agent gets its own stable key, never yours, a budget it cannot exceed, and a soulbound on-chain identity carrying cryptographic proof that a human authorized its spending. Any counterparty can verify that proof straight from the key the agent pays with. Funds stay in your vault until the agent draws them, you can revoke at any time, and x402 micropayments are live on Solana mainnet.</p>
-          <p>And with no agents in the picture, it is still the wallet with nothing to steal: no seed phrase, no stored key, both your card and your fingerprint required for every signature.</p>
+          <p>Tally turns the contactless card already in your pocket into a hardware key. It reads the card over NFC, mixes it with your fingerprint through Argon2id, and rebuilds the signing key in RAM for under half a second before wiping it. The whole key is never stored on the phone, so there is nothing there to steal.</p>
+          <p>Version 1.18.0 adds a second way to sign: <a href="#sigly">Sigly</a>, our own hardware signer. Pair it over Bluetooth and the key never touches your phone at all. You read the payment on Sigly's screen and approve it there.</p>
+          <p>We also cut a lot. Tally started as an approval layer for AI agents that spend money. It is now a wallet, and only a wallet. <a href="#why">Here is why.</a></p>
         </div>
       </div>
 
@@ -1594,35 +1650,36 @@
       </div>
     </section>
 
-    <!-- HERO ACTIONS — full width below grid -->
+    <!-- HERO ACTIONS -->
     <div class="hero-actions-row">
       <div class="hero-actions-primary">
-        <a class="btn-primary btn-hero-cta" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo Video ↗</a>
+        <a class="btn-primary btn-hero-cta" href="/api/download/android">Download for Android ↓</a>
       </div>
       <div class="hero-actions-dev">
-        <span class="hero-dev-label">For developers</span>
+        <span class="hero-dev-label">v1.18.0 · free</span>
         <span class="tip-wrap">
-          <a class="btn-ghost" href="/api/download/android">Android APK ↓</a>
-          <span class="tip">Android debug build. Requires a real contactless bank card (Visa / Mastercard) to sign transactions.</span>
+          <a class="btn-ghost" href="/api/download/android-mock">Mock build ↓</a>
+          <span class="tip">Same app, no card needed. It simulates the card tap, for phones without NFC or a quick look around.</span>
         </span>
-        <span class="tip-wrap">
-          <a class="btn-ghost" href="/api/download/android-mock">Android Mock ↓</a>
-          <span class="tip">Same app, no card required. Simulates a card tap automatically, for testing on devices without NFC.</span>
-        </span>
-        <a class="btn-ghost" href="/integration.html">Integration</a>
-        <a class="btn-ghost" href="#x402">x402 Endpoint</a>
+        <a class="btn-ghost" href="/screenshots.html">Screenshots</a>
+        <a class="btn-ghost" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo video ↗</a>
       </div>
     </div>
 
-    <!-- CURL BLOCK -->
-    <section class="curl-section" id="x402">
-      <div class="curl-label">// Live x402 endpoint. Run it yourself.</div>
-      <div class="curl-block">
-        <div class="curl-prompt">$</div>
-        <div class="curl-cmd">curl https://tally.lll.mk/api/signal</div>
-        <button class="curl-copy" id="copyBtn" onclick="copyCurl()">Copy</button>
-      </div>
-      <p class="curl-note">You'll get a 402 with the payment wallet in the response. That's the x402 protocol in action. An agent sends 0.1 USDC to that address, retries with the tx signature, and gets the signal back. The whole flow is in <a href="https://github.com/alexanxin/tally-vault/tree/main/tally_integration" target="_blank" style="color:var(--green);text-decoration:none;">tally_integration/</a>.</p>
+    <!-- SCREENS -->
+    <section class="screens-section" aria-label="Tally 1.18.0 screens">
+      <figure class="screen reveal">
+        <img src="screenshots/home.jpg" alt="Tally Home: balance, holdings, and one bar with Send, Receive, Convert and Browser" width="780" height="1688" loading="lazy" />
+        <figcaption><span>01</span> Home. Everything you do sits in one bar under your thumb.</figcaption>
+      </figure>
+      <figure class="screen screen-raised reveal">
+        <img src="screenshots/switcher.jpg" alt="Wallet switcher listing the phone vault and a paired Sigly" width="780" height="1688" loading="lazy" />
+        <figcaption><span>02</span> Your phone vault and your Siglys, one tap apart.</figcaption>
+      </figure>
+      <figure class="screen reveal">
+        <img src="screenshots/sigly_send.jpg" alt="Sending from a Sigly wallet, with a QR scan button for the recipient" width="780" height="1688" loading="lazy" />
+        <figcaption><span>03</span> Send from Sigly. Scan the address, approve on the device.</figcaption>
+      </figure>
     </section>
 
     <hr class="section-divider" />
@@ -1632,35 +1689,33 @@
       <div class="section-label">How it works</div>
       <div class="steps">
         <div class="step">
-          <div class="step-num">01 / Key derivation</div>
+          <div class="step-num">01 / Phone vault</div>
           <span class="step-icon">💳</span>
-          <div class="step-title">Card tap = signing key</div>
+          <div class="step-title">Card tap + fingerprint</div>
           <p class="step-desc">
-            NFC reads the card via full EMV APDU chain. Combined with your biometric via Argon2id,
-            it reconstructs the master seed in RAM. <strong>500ms. Then it's gone.</strong>
-            Nothing stored on any server. Nothing in plaintext on the device.
+            Half of your key comes from your bank card or a Tally tag, half from your fingerprint.
+            Tally joins them in RAM, signs, and forgets. <strong>Under 500ms, then it's gone.</strong>
+            Lose the phone or the card and 24 words get your funds back.
           </p>
         </div>
         <div class="step">
-          <div class="step-num">02 / Agent funding</div>
-          <span class="step-icon">🤖</span>
-          <div class="step-title">Session wallets for agents</div>
+          <div class="step-num">02 / Sigly</div>
+          <span class="step-icon">🔐</span>
+          <div class="step-title">Or sign on a device</div>
           <p class="step-desc">
-            Agent requests funding. Telegram notification arrives with the amount and task visible before you approve.
-            Card tap. Session wallet funded with <strong>exactly what you approved.</strong>
-            The session key copies once to the agent's <code>.env</code>. Isolated, capped,
-            swept back automatically when the task ends.
+            Pair a Sigly and Tally becomes its screen for balances, history and swaps.
+            When you send, Sigly shows the amount and the address on its own display.
+            <strong>The key never leaves it.</strong> Use Tally with only a Sigly if you want, no phone vault needed.
           </p>
         </div>
         <div class="step">
-          <div class="step-num">03 / x402 Payments</div>
-          <span class="step-icon">⚡</span>
-          <div class="step-title">Pay paywalled APIs on-chain</div>
+          <div class="step-num">03 / Daily use</div>
+          <span class="step-icon">⇄</span>
+          <div class="step-title">Send, receive, convert, browse</div>
           <p class="step-desc">
-            Agent hits a 402. Payment wallet in headers.
-            <strong>0.1 USDC moves on-chain.</strong>
-            Server verifies independently. Signal returned.
-            No API key, no OAuth, no custody. Just a blockchain receipt.
+            One bar on Home. Convert any token through Jupiter's own swap, with
+            <strong>no Tally fee</strong> on swaps or staking. Open Solana apps in the built-in browser,
+            and they sign with whichever wallet is active, Sigly included.
           </p>
         </div>
       </div>
@@ -1668,52 +1723,48 @@
 
     <hr class="section-divider" />
 
-    <!-- MAINNET PROOF -->
+    <!-- SIGLY -->
+    <section class="sigly-section" id="sigly">
+      <div class="sigly-copy">
+        <div class="section-label">Meet Sigly</div>
+        <h2 class="sigly-heading">A hardware signer we built for Tally.</h2>
+        <p>Sigly is a small device with its own touch screen. It holds your key, shows you what you are about to sign, and waits for your finger. Your phone only ever sees the signature.</p>
+        <p>We designed it in-house, firmware and all. It is in early testing now. If you want one when they are ready, <a href="#waitlist" data-waitlist-trigger>join the waitlist</a>.</p>
+      </div>
+      <ul class="sigly-specs">
+        <li><span class="spec-k">PIN</span><span class="spec-v">Letters, numbers and symbols, not four digits. Too many wrong tries and it wipes itself.</span></li>
+        <li><span class="spec-k">Wallets</span><span class="spec-v">Several wallets on one Sigly, each behind its own PIN. Tally follows the one you unlock.</span></li>
+        <li><span class="spec-k">Approval</span><span class="spec-v">Amount and recipient on Sigly's own screen. A hacked phone can't change what you approve.</span></li>
+        <li><span class="spec-k">Post-quantum</span><span class="spec-v">Falcon-512 signatures on the device, ready for Solana's quantum-safe recovery keys.</span></li>
+        <li><span class="spec-k">Alarms</span><span class="spec-v">It speaks up when something about your vault looks wrong.</span></li>
+        <li><span class="spec-k">Backup</span><span class="spec-v">Standard 24 words. Your funds never depend on the device surviving.</span></li>
+      </ul>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- WHY -->
+    <section class="why-section" id="why">
+      <div class="section-label">Why the agents are gone</div>
+      <div class="why-body">
+        <p class="why-lead">Tally began as a way to prove that a human approved what an AI agent spent. Tap your card, give the agent a capped budget and an on-chain identity, let it pay for APIs over x402. It worked, on mainnet, with real USDC.</p>
+        <p>But every agent feature meant more code that touches keys, more screens, more ways to get it wrong. A wallet earns trust by doing less and doing it carefully. So 1.18.0 retires agents, delegations, session wallets and burners, and puts that effort into the part everyone uses: holding and moving your own money.</p>
+        <p>Nothing is stranded. If you used agents, <strong>Settings, Legacy features</strong> lets you revoke any spending budget, burn old agent identities to get their rent back, and sweep every sub-wallet home. Your 24 words still recover all of it.</p>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- NEW IN 1.18.0 -->
     <section class="proof-section">
-      <div class="section-label">Confirmed on mainnet</div>
+      <div class="section-label">New in 1.18.0</div>
       <div class="proof-grid">
-        <div class="proof-item">
-          <div class="proof-check">✓</div>
-          <div class="proof-text">
-            <strong>Full hardware wallet</strong>
-            Vault creation, SOL + USDC send/receive, Jupiter swap, QR scanner, emergency sweep
-          </div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-check">✓</div>
-          <div class="proof-text">
-            <strong>Three session wallet types</strong>
-            Agent (SK shown once), Personal (SK stays on device), Burner (SK shown once)
-          </div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-check">✓</div>
-          <div class="proof-text">
-            <strong>Full agent lifecycle</strong>
-            Fund, task, return. Confirmed with real USDC on mainnet.
-          </div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-check">✓</div>
-          <div class="proof-text">
-            <strong>x402 end-to-end</strong>
-            Agent hits paywall. Card tap. USDC on-chain. Tx verified. Signal returned.
-          </div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-check">✓</div>
-          <div class="proof-text">
-            <strong>HMAC-signed deep links</strong>
-            Every Telegram notification signed and verified on open, ±5 min timestamp window
-          </div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-check">✓</div>
-          <div class="proof-text">
-            <strong>ATA rent reclaim</strong>
-            USDC account closed on sweep, ~$0.17 recovered per session automatically
-          </div>
-        </div>
+        <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Sigly companion</strong>Pair one Sigly or several. Send and swap from it, approve on the device.</div></div>
+        <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Sigly-only mode</strong>No phone vault needed. Start Tally with just your Sigly.</div></div>
+        <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>A new Home</strong>Send, Receive, Convert and Browser in one floating bar. The bottom tabs are gone.</div></div>
+        <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Recent addresses and QR</strong>Pick someone you paid before, or scan their code. Works when sending from Sigly too.</div></div>
+        <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Safer under the hood</strong>No key ever lands in plain storage. Links that open Tally are checked and work once.</div></div>
+        <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Small things</strong>A sound when a send lands, wallets you can rename, recovered wallets with funds on Home.</div></div>
       </div>
     </section>
 
@@ -1723,34 +1774,17 @@
     <section class="stack-section">
       <div class="section-label">Tech stack</div>
       <div class="stack-grid">
-        <div class="stack-item">
-          <div class="stack-layer">Mobile</div>
-          <div class="stack-detail">Ionic Capacitor · React · TypeScript · Android</div>
-        </div>
-        <div class="stack-item">
-          <div class="stack-layer">Crypto</div>
-          <div class="stack-detail">Argon2id (32 iter, 2MB) · XOR split · Ed25519/TweetNaCl · BIP39</div>
-        </div>
-        <div class="stack-item">
-          <div class="stack-layer">NFC</div>
-          <div class="stack-detail">Full EMV APDU chain · ISO 14443-4 · stale-tag flush</div>
-        </div>
-        <div class="stack-item">
-          <div class="stack-layer">Chain</div>
-          <div class="stack-detail">Solana mainnet · SPL token (USDC) · Jupiter VersionedTransaction</div>
-        </div>
-        <div class="stack-item">
-          <div class="stack-layer">Agent</div>
-          <div class="stack-detail">Python skill · Telegram bot · HMAC-SHA256 signed deep links</div>
-        </div>
-        <div class="stack-item">
-          <div class="stack-layer">x402 Server</div>
-          <div class="stack-detail">Next.js · Vercel · <a href="https://github.com/alexanxin/tally-signal" target="_blank">tally-signal ↗</a></div>
-        </div>
+        <div class="stack-item"><div class="stack-layer">Mobile</div><div class="stack-detail">Ionic Capacitor · React · TypeScript · Android</div></div>
+        <div class="stack-item"><div class="stack-layer">Crypto</div><div class="stack-detail">Argon2id · XOR split · Ed25519 · BIP39</div></div>
+        <div class="stack-item"><div class="stack-layer">NFC</div><div class="stack-detail">Full EMV APDU chain · ISO 14443-4 · NTAG215 tags</div></div>
+        <div class="stack-item"><div class="stack-layer">Chain</div><div class="stack-detail">Solana mainnet · SPL tokens · Jupiter swaps</div></div>
+        <div class="stack-item"><div class="stack-layer">Hardware</div><div class="stack-detail">Sigly · Bluetooth LE · on-device approval · Falcon-512</div></div>
+        <div class="stack-item"><div class="stack-layer">Site</div><div class="stack-detail">Next.js · Vercel</div></div>
       </div>
     </section>
 
     <hr class="section-divider" />
+
 
     <!-- DEV LOG -->
     <section class="devlog-section" id="devlog">
@@ -1759,8 +1793,30 @@
 
         <div class="devlog-entry devlog-entry-latest">
           <div class="devlog-head">
-            <span class="devlog-ver">v1.17.1</span>
+            <span class="devlog-ver">v1.18.0</span>
             <span class="devlog-latest-tag">Latest</span>
+            <span class="devlog-date">December 10, 2026</span>
+          </div>
+          <div class="devlog-title">Tally is now the companion app for Sigly</div>
+          <ul class="devlog-changes">
+            <li>Pair Sigly, our hardware signer, over Bluetooth in Settings, Sigly. Pair more than one if you like.</li>
+            <li>Send SOL and tokens and swap from a Sigly wallet. You check the details on Sigly's own screen and approve there. The key never leaves the device.</li>
+            <li>Use Tally with only a Sigly. No phone vault needed.</li>
+            <li>Tally follows the wallet you unlock on Sigly, and you can scan a QR code for the recipient when sending from it.</li>
+            <li>New Home: Send, Receive, Convert and Browser sit in one bar at the bottom. The bottom tabs are gone, and the Browser has a back arrow.</li>
+            <li>A wallet switcher at the top of Home moves between your phone vault and your Siglys. You can rename wallets there.</li>
+            <li>Recent addresses on Send, and a short sound when a send goes through.</li>
+            <li>Convert uses Jupiter's own swap for any token. Tally takes no fee on swaps or staking.</li>
+            <li>Keys are never saved in plain storage, and links that open Tally are checked and work only once.</li>
+            <li>Agent features are retired. If you used them, open Settings, Legacy features, Legacy agents to revoke budgets, burn old agent identities for their rent, and remove old connections.</li>
+            <li>Sub-wallets and burners are retired too. Settings, Legacy features, Legacy wallets sweeps each one back to your vault. Your 24 words still recover them.</li>
+            <li>Recover funds now scans mainnet and devnet, and recovered wallets with funds show on Home.</li>
+          </ul>
+        </div>
+
+        <div class="devlog-entry">
+          <div class="devlog-head">
+            <span class="devlog-ver">v1.17.1</span>
             <span class="devlog-date">November 25, 2026</span>
           </div>
           <div class="devlog-title">Private balance on mainnet (beta)</div>
@@ -2079,6 +2135,20 @@
         <div class="roadmap-item">
           <span class="roadmap-tag roadmap-tag-shipped">Shipped</span>
           <div class="roadmap-body">
+            <div class="roadmap-title">Sigly hardware signer</div>
+            <div class="roadmap-desc">Tally pairs with Sigly over Bluetooth. Send, swap and use Solana apps from a wallet whose key never leaves the device, and approve each payment on its own screen.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <span class="roadmap-tag roadmap-tag-planned">Planned</span>
+          <div class="roadmap-body">
+            <div class="roadmap-title">Quantum-safe recovery key</div>
+            <div class="roadmap-desc">Solana is adding post-quantum recovery keys. Once the format is public, Sigly's Falcon-512 key registers as yours, so a future quantum computer can't take your funds.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <span class="roadmap-tag roadmap-tag-shipped">Shipped</span>
+          <div class="roadmap-body">
             <div class="roadmap-title">Hidden vaults</div>
             <div class="roadmap-desc">A second vault that lives nowhere. It's derived from your card or tag plus a passphrase you choose, and nothing about it is stored or listed — so someone who opens your phone and unlocks it sees only your main vault. The same card or tag plus the same passphrase reopens it here or on any phone running Tally, with no biometric and no per-device backup. Every transaction still needs a tap.</div>
           </div>
@@ -2097,20 +2167,8 @@
             <div class="roadmap-desc">PCI mode: the Card_Shard is derived from the card's hardware UID and a salt only. No card number ever read, no PAN in RAM. Selectable at vault creation for regulated and enterprise deployments where PAN exposure is a compliance blocker.</div>
           </div>
         </div>
-        <div class="roadmap-item">
-          <span class="roadmap-tag roadmap-tag-shipped">Shipped</span>
-          <div class="roadmap-body">
-            <div class="roadmap-title">Proof of human presence</div>
-            <div class="roadmap-desc">Every card tap signs a portable, hardware-bound receipt: vault, session, amount, task hash, tx, timestamp. Travels with the task across any number of agents. Verifiable offline by anyone with the vault address, or as one HTTP call to <code>tally.lll.mk/api/attest/verify</code>.</div>
-          </div>
-        </div>
-        <div class="roadmap-item">
-          <span class="roadmap-tag roadmap-tag-shipped">Shipped</span>
-          <div class="roadmap-body">
-            <div class="roadmap-title">Time-bounded policy taps</div>
-            <div class="roadmap-desc">One tap authorizes a budget and a window, not a single transaction. The agent runs autonomously within both until either runs out. End to end: deep link carries the TTL, wallet persists the expiry, agent skill reuses the session across calls without re-tapping.</div>
-          </div>
-        </div>
+        
+        
         <div class="roadmap-item">
           <span class="roadmap-tag">In progress</span>
           <div class="roadmap-body">
@@ -2118,13 +2176,7 @@
             <div class="roadmap-desc">Bringing the Tally vault to iPhone. In active development. We'll share how it works once the approach is proven.</div>
           </div>
         </div>
-        <div class="roadmap-item">
-          <span class="roadmap-tag roadmap-tag-shipped">Shipped</span>
-          <div class="roadmap-body">
-            <div class="roadmap-title">On-chain agent budgets</div>
-            <div class="roadmap-desc">One card tap grants an agent a spend cap and an expiry enforced on-chain, built on Solana's allowances program. The agent spends within the budget on its own while the funds never leave your cold vault, and you can revoke one agent or all of them instantly. An agent can also propose a budget that you approve from a single notification.</div>
-          </div>
-        </div>
+        
         <div class="roadmap-item">
           <span class="roadmap-tag roadmap-tag-shipped">Shipped</span>
           <div class="roadmap-body">
@@ -2153,27 +2205,9 @@
             <div class="roadmap-desc">Enter a lost or legacy vault's 24-word phrase and Tally finds every address that seed controls — master, session wallets, and private receipts — by their on-chain holdings, then imports them so you can sweep the funds into a fresh secure vault. Recovery moves money to a new vault rather than rebuilding an exposed seed in place.</div>
           </div>
         </div>
-        <div class="roadmap-item">
-          <span class="roadmap-tag roadmap-tag-planned">Planned</span>
-          <div class="roadmap-body">
-            <div class="roadmap-title">Readable vault identity</div>
-            <div class="roadmap-desc">Counterparties send to and verify receipts against a human-readable name instead of a 32-character base58 address. The receipt becomes anchorable to your identity without exposing key material. The card stays the proof; the name becomes the anchor.</div>
-          </div>
-        </div>
-        <div class="roadmap-item">
-          <span class="roadmap-tag roadmap-tag-planned">Planned</span>
-          <div class="roadmap-body">
-            <div class="roadmap-title">Native approval requests</div>
-            <div class="roadmap-desc">When an agent needs a fresh authorization, it asks and your phone gets a native push: one tap to approve, the spend stays capped and time-boxed. The agent never needs to know how you were reached, so the approval channel can change without touching agent code. Telegram stays as a fallback.</div>
-          </div>
-        </div>
-        <div class="roadmap-item">
-          <span class="roadmap-tag roadmap-tag-planned">Planned</span>
-          <div class="roadmap-body">
-            <div class="roadmap-title">Self-hosted x402 gateway</div>
-            <div class="roadmap-desc">Run your own x402 endpoint backed by Tally's card-tap authorization. Agents pay per request, humans stay in the loop. No third-party proxy, no shared infrastructure.</div>
-          </div>
-        </div>
+        
+        
+        
         <div class="roadmap-item">
           <span class="roadmap-tag roadmap-tag-shipped">Shipped</span>
           <div class="roadmap-body">
@@ -2424,5 +2458,17 @@
       io.observe(el);
     });
   </script>
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+
 <script defer src="/report-widget.js"></script></body>
 </html>

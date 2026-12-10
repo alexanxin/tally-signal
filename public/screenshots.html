@@ -429,7 +429,7 @@
       <a class="nav-link" href="/story.html">Story</a>
       <a class="nav-link" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo Video ↗</a>
       <a class="nav-link" href="/deck.html" target="_blank">Deck ↗</a>
-      <a class="nav-link nav-link-highlight" href="/integration.html">Integration</a>
+      <a class="nav-link nav-link-highlight" href="/start.html#sigly">Sigly</a>
       <div class="nav-dropdown" id="navDownloadDropdown">
         <button class="nav-dropdown-toggle nav-link-highlight" onclick="toggleNavDropdown()">
           Download
@@ -454,7 +454,7 @@
       <a class="nav-link" href="/story.html">Story</a>
       <a class="nav-link" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo Video ↗</a>
       <a class="nav-link" href="/deck.html" target="_blank">Deck ↗</a>
-      <a class="nav-link" href="/integration.html">Integration</a>
+      <a class="nav-link" href="/start.html#sigly">Sigly</a>
       <a class="nav-link" href="/tally-debug.apk" download>Download APK ↓</a>
       <a class="nav-link" href="/tally-debug-mock-nfc.apk" download>Mock NFC APK ↓</a>
       <a class="nav-link" href="https://github.com/alexanxin/tally-vault" target="_blank">GitHub ↗</a>
@@ -465,7 +465,7 @@
   <div class="page-title">
     <div class="page-tag">Android · Solana Mainnet</div>
     <h1>App <em>screenshots.</em></h1>
-    <p>13 screens · tap to view full size</p>
+    <p>v1.18.0 · 7 screens · tap to view full size</p>
   </div>
 
   <div class="gallery" id="gallery"></div>
@@ -490,22 +490,13 @@
 
   <script>
     const screenshots = [
-      { file: 'tally_vault.jpg',       label: 'Home' },
-      { file: 'wallets_list.jpg',      label: 'Wallets' },
-      { file: 'wallets_expanded.jpg',  label: 'Wallets: Expanded' },
-      { file: 'wallets_customize.jpg', label: 'Wallets: Customize' },
-      { file: 'agents.jpg',            label: 'Agents' },
-      { file: 'authorize_budget.jpg',  label: 'Authorize Budget' },
-      { file: 'standing_budget.jpg',   label: 'Standing Budget' },
-      { file: 'setup.jpg',             label: 'Setup Wizard' },
-      { file: 'authorize_funding.jpg', label: 'Authorize Funding' },
-      { file: 'card_tap.jpg',          label: 'Card Tap' },
-      { file: 'funded.jpg',            label: 'Session Funded' },
-      { file: 'send.jpg',              label: 'Send' },
-      { file: 'receive.jpg',           label: 'Receive' },
-      { file: 'convert.jpg',           label: 'Convert' },
-      { file: 'settings.jpg',          label: 'Settings' },
-      { file: 'whats_new.jpg',         label: "What's New" },
+      { file: 'welcome.jpg',    label: 'Welcome: phone vault or Sigly' },
+      { file: 'home.jpg',       label: 'Home' },
+      { file: 'switcher.jpg',   label: 'Wallets: phone vault and Sigly' },
+      { file: 'sigly_home.jpg', label: 'Sigly wallet' },
+      { file: 'sigly_send.jpg', label: 'Send from Sigly' },
+      { file: 'send.jpg',       label: 'Send' },
+      { file: 'receive.jpg',    label: 'Receive' },
     ];
 
     const gallery = document.getElementById('gallery');
