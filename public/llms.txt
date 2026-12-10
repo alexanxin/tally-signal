@@ -1,0 +1,18 @@
+# Tally
+
+> Tally is an Android wallet for Solana that keeps no seed phrase on the phone. You sign with a tap of a contactless bank card plus your fingerprint, or you approve on Sigly, a small hardware signer with its own screen that we built for Tally. Free, Solana mainnet, current version 1.18.0.
+
+## Pages
+
+- [Home](https://tally.lll.mk/): what Tally does, how signing works, Sigly, what is new in 1.18.0, dev log and roadmap
+- [Screenshots](https://tally.lll.mk/screenshots.html): the main screens of Tally 1.18.0
+- [Story](https://tally.lll.mk/story.html): why a bank card can be a signing key
+
+## Key facts
+
+- Platform: Android. Download: https://tally.lll.mk/api/download/android
+- Phone vault: half of the key comes from your card, half from your fingerprint; the key is rebuilt in memory to sign and then wiped.
+- Sigly: shows the amount and recipient on its own screen; the key never leaves the device. Several wallets per device, each behind its own PIN. Falcon-512 post-quantum signatures.
+- Backup: standard 24 words.
+- Swaps go through Jupiter with no Tally fee. A built-in browser opens Solana apps.
+- Since 1.18.0 Tally is a plain wallet; the earlier AI agent payment features were retired.

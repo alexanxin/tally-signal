@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Tally Signal — Paywalled Market Intelligence",
-  description: "A premium market signal API powered by the Tally x402 payment protocol.",
+  title: "Tally · Solana wallet where your bank card is the key",
+  description: "A Solana wallet with no seed phrase on your phone. Sign with your bank card and fingerprint, or with Sigly, our hardware signer.",
+  metadataBase: new URL("https://tally.lll.mk"),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
