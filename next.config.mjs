@@ -22,10 +22,22 @@ const nextConfig = {
       },
     ];
   },
-  async rewrites() {
+  // The home page is the static public/start.html. Serve it at "/" (one URL for search
+  // engines and shared links) and send old /start.html links there permanently.
+  async redirects() {
     return [
-      { source: "/deck", destination: "/deck.html" },
+      { source: "/start.html", destination: "/", permanent: true },
     ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/start.html" },
+      ],
+      afterFiles: [
+        { source: "/deck", destination: "/deck.html" },
+      ],
+    };
   },
 };
 
