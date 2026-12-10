@@ -1491,7 +1491,17 @@
       .why-section { padding: 56px 0; }
     }
 
-      /* ---- HERO SCENE (1.18.0) ---- */
+      .wrap > .waitlist-floater { display: none; }
+    .update-compact { display: block; padding: 0; }
+    .update-compact summary { list-style: none; cursor: pointer; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 12px 32px; min-height: 44px; }
+    .update-compact summary::-webkit-details-marker { display: none; }
+    .update-compact summary span:last-child { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(251,191,36,0.4); }
+    .update-compact summary::after { content: '+'; margin-left: auto; color: var(--amber); font-family: var(--mono); }
+    .update-compact[open] summary::after { content: '−'; }
+    .update-compact p { padding: 0 32px 14px; max-width: 900px; }
+    @media (max-width: 720px) { .update-compact summary { padding: 12px 44px 12px 20px; gap: 4px 10px; position: relative; } .update-compact summary::after { position: absolute; right: 20px; top: 12px; } .update-compact p { padding: 0 20px 14px; } }
+    .update-compact summary:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+    /* ---- HERO SCENE (1.18.0) ---- */
     :root {
       --hs-ink: #f3eee6;
       --hs-ink-2: #c9bfb2;
@@ -1503,7 +1513,7 @@
       display: block; animation: none; position: relative;
       width: 100vw; margin-left: calc(50% - 50vw);
       min-height: min(860px, 92svh); padding: 0; overflow: hidden;
-      background: var(--hs-wall); isolation: isolate;
+      background: transparent; isolation: isolate;
     }
     .hs-stage { position: absolute; inset: 0; z-index: 0; }
     .hero.hero-scene::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent, var(--bg)); }
@@ -1511,11 +1521,11 @@
       position: absolute; inset: 0;
       background:
         radial-gradient(60% 70% at 68% 38%, var(--hs-lamp), transparent 70%),
-        linear-gradient(180deg, #0b0a09 0%, #14110e 55%, var(--bg) 100%);
+        linear-gradient(180deg, transparent 0%, rgba(13,11,10,0.85) 18%, #14110e 55%, var(--bg) 100%);
     }
     .hs-scene {
-      position: absolute; right: -3vw; bottom: 0;
-      width: min(68vw, 1180px); aspect-ratio: 4 / 3;
+      position: absolute; right: -7vw; bottom: 3%;
+      width: min(62vw, 1120px); aspect-ratio: 4 / 3;
       -webkit-mask-image: radial-gradient(64% 70% at 62% 58%, #000 42%, transparent 88%);
               mask-image: radial-gradient(64% 70% at 62% 58%, #000 42%, transparent 88%);
     }
@@ -1525,7 +1535,7 @@
     .hs-ring { inset: auto; left: 23.4%; top: 42.2%; width: 11.7%; height: auto; aspect-ratio: 1; mix-blend-mode: screen; }
     .hs-ring img { animation: hsBreathe 3.2s ease-in-out infinite; }
     .hs-rays { mix-blend-mode: screen; opacity: 0.85; }
-    @keyframes hsBreathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    @keyframes hsBreathe { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.7; } }
 
     /* load: the objects settle onto the desk, back to front */
     .js .hs-in img { opacity: 0; transform: translateY(5%); }
@@ -1541,7 +1551,7 @@
     }
     .hs-title {
       font-family: var(--display); color: var(--hs-ink); font-weight: 800;
-      font-size: clamp(2.6rem, 5.6vw, 4.9rem); line-height: 0.98; letter-spacing: -0.035em;
+      font-size: clamp(2.6rem, 4.6vw, 4.4rem); line-height: 0.98; letter-spacing: -0.035em;
       max-width: 11ch; text-wrap: balance;
     }
     .hs-sub { margin-top: 24px; max-width: 34ch; color: var(--hs-ink-2); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; }
@@ -1567,7 +1577,8 @@
       .hero.hero-scene { min-height: 0; display: flex; flex-direction: column-reverse; }
       .hs-stage { position: relative; inset: auto; width: 100%; aspect-ratio: 1 / 0.98; margin-top: -24px; }
       .hero.hero-scene::after { height: 56px; }
-      .hs-scene { inset: 0 auto auto -12%; right: auto; bottom: auto; width: 118%; -webkit-mask-image: radial-gradient(70% 72% at 55% 55%, #000 50%, transparent 92%); mask-image: radial-gradient(70% 72% at 55% 55%, #000 50%, transparent 92%); }
+      .hs-wall { background: radial-gradient(60% 50% at 60% 60%, var(--hs-lamp), transparent 75%); }
+      .hs-scene { inset: 0 auto auto -12%; right: auto; bottom: auto; width: 118%; -webkit-mask-image: radial-gradient(66% 64% at 55% 58%, #000 42%, transparent 82%); mask-image: radial-gradient(66% 64% at 55% 58%, #000 42%, transparent 82%); }
       .hs-copy { padding: 56px 20px 0; }
       .hs-title { max-width: 11ch; }
       .intro-section { grid-template-columns: 1fr; gap: 24px; padding: 48px 0 16px; }
@@ -1633,17 +1644,17 @@
   </nav>
 
   <!-- UPDATE NOTICE -->
-  <div class="update-notice">
-    <span class="update-notice-tag">⚠ v1.18.0 is live</span>
-    <span>
+  <details class="update-notice update-compact">
+    <summary><span class="update-notice-tag">v1.18.0 is live</span> <span>Updating from an older version? Read this first.</span></summary>
+    <p>
       <strong>Back up your 24-word recovery phrase first.</strong> On v1.7.0 or later? This installs right over it,
       <strong>same vault, no restore needed. Do not uninstall</strong>: that deletes half of your key.
       <strong>Stay on the same variant</strong>: a vault made in the Mock app only opens in the Mock app.
       Agent features are gone in this version. If you used them, open <strong>Settings, Legacy features</strong>
       to revoke old budgets and sweep old sub-wallets back to your vault.
       <a href="#devlog">Details in the dev log</a>.
-    </span>
-  </div>
+    </p>
+  </details>
 
   <div class="wrap">
     <a class="waitlist-floater" href="#waitlist" data-waitlist-trigger aria-label="Join the Tally waitlist">
