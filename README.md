@@ -1,22 +1,81 @@
 # tally-signal
 
-**x402 signal server and website for [Tally](https://github.com/alexanxin/tally-vault).**
+**The website for [Tally](https://tally.lll.mk), a Solana wallet where your bank card is the key.**
 
-Live at [tally.lll.mk](https://tally.lll.mk), deployed on Vercel.
-
----
-
-## What it is
-
-Two things in one repo:
-
-1. **`/api/signal`**: a paywalled endpoint that demonstrates x402 end-to-end. An agent hits it, gets a 402 with payment instructions in the response, sends 0.1 USDC on-chain, and retries with the transaction signature. The server verifies the transfer independently on Solana mainnet before returning the signal. No API keys. No trust required on either side.
-
-2. **Website**: the public-facing Tally site with intro, story, screenshots, integration guide, x402 explainer, demo video, and APK downloads.
+Live at [tally.lll.mk](https://tally.lll.mk), deployed on Vercel from `main`.
 
 ---
 
-## Try it
+## What Tally is now
+
+Tally is a Solana wallet for Android. You sign in one of two ways:
+
+- **Phone vault.** Tap any contactless bank card (or a Tally NFC tag) and add your fingerprint. The signing key is rebuilt in RAM for under half a second and wiped. No seed phrase is stored on the phone.
+- **Sigly.** Our own hardware signer. The key stays on the device, and you approve every payment on its screen. Tally is its companion app.
+
+Version 1.18.0 (December 2026) made Tally a pure wallet. The agent features (agent budgets, session wallets, Telegram approvals, x402 payments from the app) are retired. The server endpoints that served them still run, and are documented under [Legacy endpoints](#legacy-endpoints) for anyone who built against them.
+
+---
+
+## Website pages
+
+| File | URL | What it is |
+|------|-----|------------|
+| `public/start.html` | `/` | Home: parallax hero, how it works, Sigly, why agents are gone, what's new, dev log, roadmap, waitlist |
+| `public/screenshots.html` | `/screenshots.html` | App screenshots (list at the bottom of the file, images in `public/screenshots/`) |
+| `public/story.html` | `/story.html` | The story behind Tally |
+| `public/deck.html` | `/deck.html` | Pitch deck |
+| `public/integration.html`, `public/x402.html` | same | Agent-era pages, kept online but no longer linked from the home nav |
+
+Assets:
+
+- `public/hero/`: the layered hero scene (`*.webp` at 1152px, `*-768.webp` for phones). All layers share one 1152×864 canvas so they stay aligned. The phone layer carries a real app screenshot.
+- `public/tally-debug.apk` and `public/tally-debug-mock-nfc.apk`: the current Android builds. Replace both on every release, and update the version in the Download menu, the update notice and the dev log in `start.html`.
+- `public/spr-status.json`: kill switch the app reads for the private balance feature (`depositsEnabled`, `sendsEnabled` per network).
+
+---
+
+## Routes the site uses
+
+**`GET /api/download/{variant}`** is a counted download. It increments a Vercel KV counter, then 307-redirects to the APK. Variants: `android` (real card required) and `android-mock` (simulated tap). The counter and the optional notification email run in an `after()` block, so the redirect goes out immediately and neither a KV outage nor SMTP latency can delay the download.
+
+**`POST /api/report`** is the bug report button (`public/report-widget.js`, on every page). It forwards the report to Telegram with `TG_TOKEN` and `TG_REPORT_CHAT_ID`, and answers 503 when they are missing.
+
+**`GET /api/stats?key=…`** returns the download counts for the operator. It needs `STATS_API_KEY` and answers 503 without it.
+
+**`POST /api/waitlist`** is the website signup. It validates the email and notifies the operator over SMTP. Backs the waitlist form on every page, and includes a honeypot field for basic bot filtering.
+
+**Environment variables** (the `SIGNAL_*` ones are under [Legacy endpoints](#legacy-endpoints)):
+
+| Variable | Used by | Description |
+|----------|---------|-------------|
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | download counter | Vercel KV (Upstash Redis). The counter is best-effort; downloads work even if KV is unavailable. |
+| `EMAIL_SERVER_HOST` / `_PORT` / `_USER` / `_PASSWORD` | waitlist, download notify | SMTP transport (nodemailer). |
+| `EMAIL_FROM` | waitlist, download notify | From address for outgoing mail. |
+| `WAITLIST_TO_EMAIL` | waitlist, download notify | Operator inbox for signup and download notifications. |
+| `TG_TOKEN`, `TG_REPORT_CHAT_ID` | bug report | Telegram bot token and chat for incoming reports. |
+| `STATS_API_KEY` | stats | Shared secret for `/api/stats`. |
+| `DOWNLOAD_EMAIL_NOTIFY` | download | Set `true` to email the operator on each download. Default off. Flip off once downloads get noisy. |
+
+---
+
+## Deploy
+
+Standard Next.js on Vercel. Set environment variables in the Vercel dashboard. `/` redirects to `/start.html`.
+
+```bash
+npm install
+npm run dev    # local dev server
+npm run build  # production build
+```
+
+---
+
+## Legacy endpoints
+
+These served Tally's agent features before 1.18.0. They still work, but the app no longer uses them. That covers `/api/signal`, `/api/attest/*` and the `/api/x402/*` facilitator routes.
+
+### x402 signal: try it
 
 ```bash
 curl https://tally.lll.mk/api/signal
@@ -45,7 +104,7 @@ curl https://tally.lll.mk/api/signal \
 
 ---
 
-## x402 flow
+### x402 flow
 
 ```
 Agent -> GET /api/signal
@@ -63,7 +122,7 @@ The server polls the RPC node up to 4 times (8 seconds) to handle propagation la
 
 ---
 
-## Route
+### Route
 
 `src/app/api/signal/route.ts` is the full handler.
 
@@ -84,7 +143,7 @@ The server polls the RPC node up to 4 times (8 seconds) to handle propagation la
 
 ---
 
-## Proof-of-Presence verification
+### Proof-of-Presence verification
 
 `POST /api/attest/verify` runs the full server-side verification flow for a Tally Proof-of-Presence token. x402 gateways and agent-payment counterparties can call this once instead of re-implementing the verifier themselves.
 
@@ -98,7 +157,7 @@ The signature on a PoP token only proves "someone with this secret key signed th
 
 Nonce dedup (step 6 in the README) is verifier-side policy and lives wherever you consume the verified token.
 
-### Request
+#### Request
 
 ```bash
 curl -X POST https://tally.lll.mk/api/attest/verify \
@@ -120,7 +179,7 @@ curl -X POST https://tally.lll.mk/api/attest/verify \
 | `verifySettlement` | no       | Defaults `true`. Set `false` to skip the on-chain RPC fetch.         |
 | `ttlSeconds`       | no       | Defaults 86400 (24h). Older tokens are rejected as `stale`.          |
 
-### Response
+#### Response
 
 ```jsonc
 // 200, fully verified
@@ -152,52 +211,6 @@ curl -X POST https://tally.lll.mk/api/attest/verify \
 
 ---
 
-## Other routes
-
-**`GET /api/download/{variant}`** is a counted download. It increments a Vercel KV counter, then 307-redirects to the APK. Variants: `android` (real card required) and `android-mock` (simulated tap). The counter and the optional notification email run in an `after()` block, so the redirect goes out immediately and neither a KV outage nor SMTP latency can delay the download.
-
-**`POST /api/waitlist`** is the website signup. It validates the email and notifies the operator over SMTP. Backs the waitlist form on every page, and includes a honeypot field for basic bot filtering.
-
-**Environment variables (in addition to the `SIGNAL_*` set above):**
-
-| Variable | Used by | Description |
-|----------|---------|-------------|
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | download counter | Vercel KV (Upstash Redis). The counter is best-effort; downloads work even if KV is unavailable. |
-| `EMAIL_SERVER_HOST` / `_PORT` / `_USER` / `_PASSWORD` | waitlist, download notify | SMTP transport (nodemailer). |
-| `EMAIL_FROM` | waitlist, download notify | From address for outgoing mail. |
-| `WAITLIST_TO_EMAIL` | waitlist, download notify | Operator inbox for signup and download notifications. |
-| `DOWNLOAD_EMAIL_NOTIFY` | download | Set `true` to email the operator on each download. Default off. Flip off once downloads get noisy. |
-
----
-
-## Website pages
-
-| File | URL |
-|------|-----|
-| `public/start.html` | `/` |
-| `public/story.html` | `/story.html` |
-| `public/screenshots.html` | `/screenshots.html` |
-| `public/integration.html` | `/integration.html` |
-| `public/x402.html` | `/x402.html` |
-| `public/deck.pdf` | `/deck.pdf` |
-
-APK downloads are served from `public/` and linked from the Download menu on every page.
-
----
-
-## Deploy
-
-Standard Next.js on Vercel. Set environment variables in the Vercel dashboard.
-
-```bash
-npm install
-npm run dev    # local dev server
-npm run build  # production build
-```
-
----
-
 ## Related
 
-- **Mobile app + agent skill**: [github.com/alexanxin/tally-vault](https://github.com/alexanxin/tally-vault)
-- **Live x402 endpoint**: [tally.lll.mk/api/signal](https://tally.lll.mk/api/signal)
+- **Tally app**: [github.com/alexanxin/tally-vault](https://github.com/alexanxin/tally-vault) (private)
