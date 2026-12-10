@@ -27,6 +27,8 @@
   <meta name="robots" content="index, follow" />
   <meta name="keywords" content="Solana wallet, hardware wallet, hardware signer, Sigly, NFC, bank card, post-quantum, Falcon-512, Jupiter, USDC" />
   <link rel="canonical" href="https://tally.lll.mk/start.html" />
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preload" as="image" href="hero/wood.webp" media="(min-width: 761px)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -1489,6 +1491,93 @@
       .why-section { padding: 56px 0; }
     }
 
+      /* ---- HERO SCENE (1.18.0) ---- */
+    :root {
+      --hs-ink: #f3eee6;
+      --hs-ink-2: #c9bfb2;
+      --hs-wall: #0e0c0a;
+      --hs-lamp: rgba(214, 160, 96, 0.16);
+      --hs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero.hero-scene {
+      display: block; animation: none; position: relative;
+      width: 100vw; margin-left: calc(50% - 50vw);
+      min-height: min(860px, 92svh); padding: 0; overflow: hidden;
+      background: var(--hs-wall); isolation: isolate;
+    }
+    .hs-stage { position: absolute; inset: 0; z-index: 0; }
+    .hero.hero-scene::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent, var(--bg)); }
+    .hs-wall {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(60% 70% at 68% 38%, var(--hs-lamp), transparent 70%),
+        linear-gradient(180deg, #0b0a09 0%, #14110e 55%, var(--bg) 100%);
+    }
+    .hs-scene {
+      position: absolute; right: -3vw; bottom: 0;
+      width: min(68vw, 1180px); aspect-ratio: 4 / 3;
+      -webkit-mask-image: radial-gradient(64% 70% at 62% 58%, #000 42%, transparent 88%);
+              mask-image: radial-gradient(64% 70% at 62% 58%, #000 42%, transparent 88%);
+    }
+    .hs-layer { position: absolute; inset: 0; will-change: transform; }
+    .hs-layer img, .hs-layer { display: block; width: 100%; height: 100%; }
+    .hs-wood img { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%); mask-image: linear-gradient(180deg, transparent 0%, #000 34%); }
+    .hs-ring { inset: auto; left: 23.4%; top: 42.2%; width: 11.7%; height: auto; aspect-ratio: 1; mix-blend-mode: screen; }
+    .hs-ring img { animation: hsBreathe 3.2s ease-in-out infinite; }
+    .hs-rays { mix-blend-mode: screen; opacity: 0.85; }
+    @keyframes hsBreathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+    /* load: the objects settle onto the desk, back to front */
+    .js .hs-in img { opacity: 0; transform: translateY(5%); }
+    .js .hs-ready .hs-in img {
+      opacity: 1; transform: none;
+      transition: opacity 700ms var(--hs-ease), transform 900ms var(--hs-ease);
+      transition-delay: calc(var(--i) * 140ms + 120ms);
+    }
+
+    .hs-copy {
+      position: relative; z-index: 2;
+      max-width: var(--max-w); margin: 0 auto; padding: clamp(96px, 16vh, 168px) 32px 96px;
+    }
+    .hs-title {
+      font-family: var(--display); color: var(--hs-ink); font-weight: 800;
+      font-size: clamp(2.6rem, 5.6vw, 4.9rem); line-height: 0.98; letter-spacing: -0.035em;
+      max-width: 11ch; text-wrap: balance;
+    }
+    .hs-sub { margin-top: 24px; max-width: 34ch; color: var(--hs-ink-2); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; }
+    .hs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 36px; }
+    .hs-cta { min-height: 48px; display: inline-flex; align-items: center; }
+    .hs-link { color: var(--hs-ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(243,238,230,0.35); min-height: 44px; display: inline-flex; align-items: center; transition: text-decoration-color 200ms var(--hs-ease); }
+    .hs-meta { margin-top: 22px; font-size: 0.84rem; color: var(--text-meta); }
+    .hs-meta a { color: var(--text-meta); text-underline-offset: 3px; }
+    @media (hover: hover) {
+      .hs-link:hover { text-decoration-color: var(--hs-ink); }
+      .hs-meta a:hover { color: var(--hs-ink); }
+    }
+    .hs-link:focus-visible, .hs-meta a:focus-visible, .hs-cta:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+
+    .intro-section { display: grid; grid-template-columns: 1fr auto; gap: 48px; padding: 72px 0 24px; align-items: end; }
+    .intro-body { max-width: 640px; }
+    .intro-body p { margin-bottom: 14px; }
+    .intro-body p:first-child { color: var(--text); font-size: 1.08rem; }
+    .intro-body a { color: var(--green); text-underline-offset: 3px; }
+    .intro-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .hero.hero-scene { min-height: 0; display: flex; flex-direction: column-reverse; }
+      .hs-stage { position: relative; inset: auto; width: 100%; aspect-ratio: 1 / 0.98; margin-top: -24px; }
+      .hero.hero-scene::after { height: 56px; }
+      .hs-scene { inset: 0 auto auto -12%; right: auto; bottom: auto; width: 118%; -webkit-mask-image: radial-gradient(70% 72% at 55% 55%, #000 50%, transparent 92%); mask-image: radial-gradient(70% 72% at 55% 55%, #000 50%, transparent 92%); }
+      .hs-copy { padding: 56px 20px 0; }
+      .hs-title { max-width: 11ch; }
+      .intro-section { grid-template-columns: 1fr; gap: 24px; padding: 48px 0 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hs-ring img { animation: none; opacity: 0.8; }
+      .js .hs-in img, .js .hs-ready .hs-in img { opacity: 1; transform: none; transition: none; }
+      .hs-layer { will-change: auto; }
+    }
+
   </style>
 </head>
 <body>
@@ -1562,109 +1651,43 @@
     </a>
 
     <!-- HERO -->
-    <section class="hero">
-      <div class="hero-left">
-        <div class="hero-tag">Android · Solana Mainnet · NFC · Sigly hardware signer</div>
-        <h1 class="hero-headline">
-          Your bank card<br>is the <em>key.</em>
-        </h1>
-        <p class="hero-subline">Tap any contactless card, add your fingerprint, sign. Or approve on Sigly, our own hardware signer. Either way, no seed phrase lives on your phone.</p>
-        <div class="hero-blurb">
-          <p>Tally turns the contactless card already in your pocket into a hardware key. It reads the card over NFC, mixes it with your fingerprint through Argon2id, and rebuilds the signing key in RAM for under half a second before wiping it. The whole key is never stored on the phone, so there is nothing there to steal.</p>
-          <p>Version 1.18.0 adds a second way to sign: <a href="#sigly">Sigly</a>, our own hardware signer. Pair it over Bluetooth and the key never touches your phone at all. You read the payment on Sigly's screen and approve it there.</p>
-          <p>We also cut a lot. Tally started as an approval layer for AI agents that spend money. It is now a wallet, and only a wallet. <a href="#why">Here is why.</a></p>
+    <section class="hero hero-scene" aria-labelledby="hero-title">
+      <div class="hs-stage" aria-hidden="true">
+        <div class="hs-wall"></div>
+        <div class="hs-scene" id="hsScene">
+          <picture class="hs-layer hs-wood" data-depth="0.08"><source media="(max-width: 760px)" srcset="hero/wood-768.webp"><img src="hero/wood.webp" alt="" width="1152" height="864" fetchpriority="high"></picture>
+          <picture class="hs-layer" data-depth="0.30"><source media="(max-width: 760px)" srcset="hero/shadow-768.webp"><img src="hero/shadow.webp" alt="" width="1152" height="864"></picture>
+          <picture class="hs-layer hs-in" data-depth="0.30" style="--i:0"><source media="(max-width: 760px)" srcset="hero/card-768.webp"><img src="hero/card.webp" alt="" width="1152" height="864"></picture>
+          <picture class="hs-layer hs-in" data-depth="0.42" style="--i:1"><source media="(max-width: 760px)" srcset="hero/sigly-768.webp"><img src="hero/sigly.webp" alt="" width="1152" height="864"></picture>
+          <div class="hs-layer hs-ring" data-depth="0.42"><img src="hero/ring.webp" alt="" width="135" height="135"></div>
+          <picture class="hs-layer hs-in" data-depth="0.56" style="--i:2"><source media="(max-width: 760px)" srcset="hero/phone-768.webp"><img src="hero/phone.webp" alt="" width="1152" height="864"></picture>
+          <img class="hs-layer hs-rays" data-depth="0.7" src="hero/rays.webp" alt="" width="768" height="576">
         </div>
       </div>
-
-      <!-- ENTROPY ENGINE WIDGET -->
-      <div class="entropy-widget">
-        <div class="ew-header">
-          <div class="ew-title">
-            TALLY
-          </div>
-          <div class="ew-gear">⚙</div>
+      <div class="hs-copy">
+        <h1 class="hs-title" id="hero-title">Your bank card is the key.</h1>
+        <p class="hs-sub">Tap any contactless card and add your fingerprint to sign. Or approve on Sigly, our own hardware signer. Either way, no seed phrase lives on your phone.</p>
+        <div class="hs-actions">
+          <a class="btn-primary hs-cta" href="/api/download/android">Download for Android</a>
+          <a class="hs-link" href="#sigly">Meet Sigly</a>
         </div>
-
-        <div class="ew-body">
-          <div class="ew-corner-stats">
-            <div class="ew-corner-label">UPTIME</div>
-            <div class="ew-corner-val" id="uptime">00:00:00</div>
-          </div>
-
-          <div class="ew-line-top"></div>
-          <div class="ew-shard-label">BIO_STREAM.SHRD</div>
-
-          <div class="ew-shard-card">
-            <div class="ew-fingerprint">🫆</div>
-            <div class="ew-network">
-              <div class="ew-node center"></div>
-              <div class="ew-node top"></div>
-              <div class="ew-node bottom"></div>
-              <div class="ew-node left"></div>
-              <div class="ew-node right"></div>
-              <svg width="44" height="44" style="position:absolute;top:0;left:0;pointer-events:none;">
-                <line x1="22" y1="22" x2="22" y2="7"  stroke="#4ade80" stroke-width="1" opacity="0.3"/>
-                <line x1="22" y1="22" x2="22" y2="37" stroke="#4ade80" stroke-width="1" opacity="0.3"/>
-                <line x1="22" y1="22" x2="7"  y2="22" stroke="#4ade80" stroke-width="1" opacity="0.3"/>
-                <line x1="22" y1="22" x2="37" y2="22" stroke="#4ade80" stroke-width="1" opacity="0.3"/>
-              </svg>
-            </div>
-            <div class="ew-card-icon">💳</div>
-          </div>
-
-          <div class="ew-shard-label" style="margin-top:6px;">CARD_STREAM.SHRD</div>
-          <div class="ew-line-bottom"></div>
-
-          <div class="ew-progress-label" id="progress-label">RECONSTRUCTING SOLANA MASTER KEY...</div>
-          <div class="ew-progress-bar">
-            <div class="ew-progress-fill"></div>
-          </div>
-
-          <div class="ew-status-grid">
-            <div class="ew-status-cell">
-              <div class="ew-cell-label">PROTOCOL</div>
-              <div class="ew-cell-value">ISO/IEC 14443-4<br>Detected</div>
-            </div>
-            <div class="ew-status-cell">
-              <div class="ew-cell-label">STATE</div>
-              <div class="ew-cell-value green" id="entropy-state">Entropy Extraction:<br>100%</div>
-            </div>
-            <div class="ew-status-cell">
-              <div class="ew-cell-label">TARGET ADDRESS</div>
-              <div class="ew-cell-value" id="target-addr" style="font-size:0.68rem;">7xPq...9Wk2</div>
-            </div>
-            <div class="ew-status-cell">
-              <div class="ew-cell-label">ENCRYPTION</div>
-              <div class="ew-cell-value green">Argon2id · XOR · Ed25519</div>
-            </div>
-          </div>
-
-          <div class="ew-warning">
-            <div class="ew-warning-icon">⚠</div>
-            <div>
-              <div class="ew-warning-title">Security Warning</div>
-              <div class="ew-warning-text">Volatile RAM Only. No Persistence. Any interruption will purge the cache.</div>
-            </div>
-          </div>
-        </div>
+        <p class="hs-meta">Free. Version 1.18.0, Solana mainnet. <a href="/api/download/android-mock">No NFC? Try the mock build.</a></p>
       </div>
     </section>
 
-    <!-- HERO ACTIONS -->
-    <div class="hero-actions-row">
-      <div class="hero-actions-primary">
-        <a class="btn-primary btn-hero-cta" href="/api/download/android">Download for Android ↓</a>
+    <!-- INTRO -->
+    <section class="intro-section">
+      <div class="intro-body">
+        <p>Tally turns the contactless card already in your pocket into a hardware key. It reads the card over NFC, mixes it with your fingerprint through Argon2id, and rebuilds the signing key in RAM for under half a second before wiping it. The whole key is never stored on the phone, so there is nothing there to steal.</p>
+        <p>Version 1.18.0 adds a second way to sign: <a href="#sigly">Sigly</a>. Pair it over Bluetooth and the key never touches your phone at all. You read the payment on Sigly's screen and approve it there.</p>
+        <p>We also cut a lot. Tally started as an approval layer for AI agents that spend money. It is now a wallet, and only a wallet. <a href="#why">Here is why.</a></p>
       </div>
-      <div class="hero-actions-dev">
-        <span class="hero-dev-label">v1.18.0 · free</span>
-        <span class="tip-wrap">
-          <a class="btn-ghost" href="/api/download/android-mock">Mock build ↓</a>
-          <span class="tip">Same app, no card needed. It simulates the card tap, for phones without NFC or a quick look around.</span>
-        </span>
+      <div class="intro-links">
         <a class="btn-ghost" href="/screenshots.html">Screenshots</a>
-        <a class="btn-ghost" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo video ↗</a>
+        <a class="btn-ghost" href="https://youtu.be/7ksWSDN4As4" target="_blank" rel="noopener">Demo video ↗</a>
       </div>
-    </div>
+    </section>
+
 
     <!-- SCREENS -->
     <section class="screens-section" aria-label="Tally 1.18.0 screens">
@@ -1677,8 +1700,8 @@
         <figcaption><span>02</span> Your phone vault and your Siglys, one tap apart.</figcaption>
       </figure>
       <figure class="screen reveal">
-        <img src="screenshots/sigly_send.jpg" alt="Sending from a Sigly wallet, with a QR scan button for the recipient" width="780" height="1688" loading="lazy" />
-        <figcaption><span>03</span> Send from Sigly. Scan the address, approve on the device.</figcaption>
+        <img src="screenshots/sigly_send.jpg" alt="Sending from a Sigly wallet" width="780" height="1688" loading="lazy" />
+        <figcaption><span>03</span> Send from Sigly. You approve on the device.</figcaption>
       </figure>
     </section>
 
@@ -1762,6 +1785,7 @@
         <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Sigly companion</strong>Pair one Sigly or several. Send and swap from it, approve on the device.</div></div>
         <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Sigly-only mode</strong>No phone vault needed. Start Tally with just your Sigly.</div></div>
         <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>A new Home</strong>Send, Receive, Convert and Browser in one floating bar. The bottom tabs are gone.</div></div>
+        <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Recent addresses</strong>Pick someone you paid before instead of pasting their address again. Works when sending from Sigly too.</div></div>
         <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Safer under the hood</strong>No key ever lands in plain storage. Links that open Tally are checked and work once.</div></div>
         <div class="proof-item"><div class="proof-check">✓</div><div class="proof-text"><strong>Small things</strong>A sound when a send lands, wallets you can rename, recovered wallets with funds on Home.</div></div>
       </div>
@@ -1801,7 +1825,7 @@
             <li>Pair Sigly, our hardware signer, over Bluetooth in Settings, Sigly. Pair more than one if you like.</li>
             <li>Send SOL and tokens and swap from a Sigly wallet. You check the details on Sigly's own screen and approve there. The key never leaves the device.</li>
             <li>Use Tally with only a Sigly. No phone vault needed.</li>
-            <li>Tally follows the wallet you unlock on Sigly, and you can scan a QR code for the recipient when sending from it.</li>
+            <li>Tally follows the wallet you unlock on Sigly.</li>
             <li>New Home: Send, Receive, Convert and Browser sit in one bar at the bottom. The bottom tabs are gone, and the Browser has a back arrow.</li>
             <li>A wallet switcher at the top of Home moves between your phone vault and your Siglys. You can rename wallets there.</li>
             <li>Recent addresses on Send, and a short sound when a send goes through.</li>
@@ -2396,50 +2420,6 @@
       if (dd && !dd.contains(e.target)) dd.classList.remove('open');
     });
 
-    // copy curl
-    function copyCurl() {
-      navigator.clipboard.writeText('curl https://tally.lll.mk/api/signal').then(() => {
-        const btn = document.getElementById('copyBtn');
-        btn.textContent = 'Copied';
-        btn.classList.add('copied');
-        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
-      });
-    }
-
-    // uptime counter — starts from random offset so it looks live
-    const startTime = Date.now() - Math.floor(Math.random() * 14400) * 1000;
-    function updateUptime() {
-      const s = Math.floor((Date.now() - startTime) / 1000);
-      const h = String(Math.floor(s / 3600)).padStart(2,'0');
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2,'0');
-      const sec = String(s % 60).padStart(2,'0');
-      document.getElementById('uptime').textContent = `${h}:${m}:${sec}`;
-    }
-    setInterval(updateUptime, 1000);
-    updateUptime();
-
-    // cycling target address
-    const addrs = ['7xPq...9Wk2','BmN3...4Rk7','Qtz9...nW1d','Fp8s...2Xv5','Kw6j...mR3a'];
-    let addrIdx = 0;
-    setInterval(() => {
-      addrIdx = (addrIdx + 1) % addrs.length;
-      const el = document.getElementById('target-addr');
-      el.style.transition = 'opacity 0.25s';
-      el.style.opacity = '0';
-      setTimeout(() => { el.textContent = addrs[addrIdx]; el.style.opacity = '1'; }, 260);
-    }, 4200);
-
-    // cycling entropy state
-    const states = ['Entropy Extraction:<br>100%','SHARD_INIT<br>Complete','XOR Synthesis<br>Active','RAM Wipe<br>Pending'];
-    let stateIdx = 0;
-    setInterval(() => {
-      stateIdx = (stateIdx + 1) % states.length;
-      const el = document.getElementById('entropy-state');
-      el.style.transition = 'opacity 0.25s';
-      el.style.opacity = '0';
-      setTimeout(() => { el.innerHTML = states[stateIdx]; el.style.opacity = '1'; }, 260);
-    }, 5200);
-
     // scroll reveal
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -2466,6 +2446,38 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.15 });
     els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+
+<script>
+  (function () {
+    var hero = document.querySelector('.hero-scene');
+    if (!hero) return;
+    var scene = document.getElementById('hsScene');
+    var layers = [].slice.call(hero.querySelectorAll('[data-depth]'));
+    requestAnimationFrame(function () { requestAnimationFrame(function () { scene.classList.add('hs-ready'); }); });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var px = 0, py = 0, tx = 0, ty = 0, sy = 0, raf = 0, visible = true;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function frame() {
+      raf = 0;
+      px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+      for (var i = 0; i < layers.length; i++) {
+        var d = parseFloat(layers[i].getAttribute('data-depth'));
+        var lift = layers[i].classList.contains('hs-rays') ? sy * 0.12 : 0;
+        layers[i].style.transform = 'translate3d(' + (px * d * 26).toFixed(2) + 'px,' + (py * d * 14 - lift).toFixed(2) + 'px,0)';
+      }
+      scene.style.transform = 'translate3d(0,' + (sy * 0.12).toFixed(1) + 'px,0) scale(' + (1 + sy / 9000).toFixed(4) + ')';
+      if (Math.abs(tx - px) > 0.001 || Math.abs(ty - py) > 0.001) tick();
+    }
+    function tick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+    if (fine) hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5; tick();
+    });
+    if (fine) hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; tick(); });
+    window.addEventListener('scroll', function () { sy = Math.min(window.scrollY, 900); tick(); }, { passive: true });
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) tick(); }).observe(hero);
   })();
 </script>
 
