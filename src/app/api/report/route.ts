@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { validateReport, formatReport } from "@/lib/report";
+import { kv } from "@/lib/kv";
+import { allow, clientIp } from "@/lib/rate-limit";
 
 // Node runtime — plain fetch to the Telegram Bot API; token stays server-side.
 export const runtime = "nodejs";
@@ -27,6 +29,12 @@ export async function POST(req: NextRequest) {
 
   const v = validateReport(body);
   if (!v.ok) return cors(NextResponse.json({ ok: false, error: v.error }, { status: 400 }));
+
+  if (!(await allow(kv, "report", clientIp(req.headers), 10, 3600))) {
+    const res = NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+    res.headers.set("Retry-After", "3600");
+    return cors(res);
+  }
 
   const token = process.env.TG_TOKEN;
   const chatId = process.env.TG_REPORT_CHAT_ID;

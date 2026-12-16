@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import nodemailer from "nodemailer";
+import { escapeHtml } from "@/lib/escape";
 import { kv } from "@/lib/kv";
 
 /**
@@ -75,7 +76,7 @@ function buildNotificationHtml(args: {
       <div style="background: #111820; padding: 18px; border: 1px solid #1f2a36;">
         <p style="margin: 0 0 12px 0;">
           <strong style="color: #4ade80; font-family: monospace; font-size: 12px; letter-spacing: 1px;">VARIANT</strong><br>
-          <span style="color: #ffffff; font-family: monospace;">${label}</span>
+          <span style="color: #ffffff; font-family: monospace;">${escapeHtml(label)}</span>
         </p>
         <p style="margin: 0 0 12px 0;">
           <strong style="color: #4ade80; font-family: monospace; font-size: 12px; letter-spacing: 1px;">COUNT</strong><br>
@@ -83,16 +84,16 @@ function buildNotificationHtml(args: {
         </p>
         <p style="margin: 0 0 12px 0;">
           <strong style="color: #4ade80; font-family: monospace; font-size: 12px; letter-spacing: 1px;">IP</strong><br>
-          <span style="color: #c7cdd4; font-family: monospace; font-size: 12px;">${ip}</span>
+          <span style="color: #c7cdd4; font-family: monospace; font-size: 12px;">${escapeHtml(ip)}</span>
         </p>
         <p style="margin: 0 0 12px 0;">
           <strong style="color: #4ade80; font-family: monospace; font-size: 12px; letter-spacing: 1px;">USER AGENT</strong><br>
-          <span style="color: #c7cdd4; font-family: monospace; font-size: 11px; word-break: break-all;">${userAgent}</span>
+          <span style="color: #c7cdd4; font-family: monospace; font-size: 11px; word-break: break-all;">${escapeHtml(userAgent)}</span>
         </p>
         ${referer && referer !== "unknown" ? `
         <p style="margin: 0 0 12px 0;">
           <strong style="color: #4ade80; font-family: monospace; font-size: 12px; letter-spacing: 1px;">REFERER</strong><br>
-          <span style="color: #c7cdd4; font-family: monospace; font-size: 11px; word-break: break-all;">${referer}</span>
+          <span style="color: #c7cdd4; font-family: monospace; font-size: 11px; word-break: break-all;">${escapeHtml(referer)}</span>
         </p>` : ""}
         <p style="margin: 0; color: #6b7280; font-family: monospace; font-size: 10px;">
           <strong style="color: #4ade80;">AT</strong> ${ts}
@@ -146,7 +147,7 @@ export async function GET(
 ) {
   // Next.js 15 makes params a Promise; await it.
   const { variant } = await context.params;
-  const filePath = VARIANTS[variant];
+  const filePath = Object.hasOwn(VARIANTS, variant) ? VARIANTS[variant] : undefined;
 
   if (!filePath) {
     return NextResponse.json(

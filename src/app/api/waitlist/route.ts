@@ -1,23 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { isEmail } from "@/lib/email";
+import { escapeHtml } from "@/lib/escape";
+import { kv } from "@/lib/kv";
+import { allow, clientIp, firstToday } from "@/lib/rate-limit";
 
 /**
  * POST /api/waitlist
  *
  * Tiny "join the waitlist" endpoint backing the form in the start.html
- * footer CTA. Stateless by design: no database, no dedup, no analytics.
- * Each valid submission triggers two emails: a notification to the operator
- * inbox (required, blocks the response on failure) and a welcome to the
- * signup (best-effort, never blocks the response).
+ * footer CTA. No database. Each valid submission triggers two emails: a
+ * notification to the operator inbox (required, blocks the response on
+ * failure) and a welcome to the signup (best-effort, never blocks the
+ * response).
  *
- * Tradeoff: duplicates just stack in the inbox. Acceptable while the volume
- * is small. Swap in a Vercel KV dedup if it gets noisy.
- *
- * Tradeoff #2: sending TO an arbitrary address creates a (small) spam
- * vector — someone enters an enemy's email, our server sends them a
- * welcome. Honeypot + email regex are the only filters; volume is capped
- * by Vercel + Resend rate limits. Add proper IP-based throttling via
- * Vercel KV if it gets abused.
+ * Abuse limits (only when KV is configured): 5 submissions per IP per hour,
+ * and one welcome email per address per day, since anyone can type someone
+ * else's address into the form. A honeypot field filters basic bots.
  *
  * Env vars (set in Vercel for tally-signal; same names as the lll.mk
  * contact form so a single set of SMTP credentials works for both projects):
@@ -48,8 +47,6 @@ export const maxDuration = 30;
 
 const TO_EMAIL = process.env.WAITLIST_TO_EMAIL ?? "aleksandar@lll.mk";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 interface WaitlistBody {
   email?: string;
   /** Honeypot field; real users leave it empty. Bots fill every input. */
@@ -71,14 +68,12 @@ function buildWelcomeText(): string {
     "You're on the list. That's the full confirmation.",
     "",
     "Tally is a Solana wallet where a contactless bank card becomes the signing key,",
-    "including expired ones. Built for AI agents that need to spend real money",
-    "without the vault key ever touching a server.",
+    "including expired ones.",
     "",
-    "Three things worth a look before we ship:",
+    "Two things worth a look before we ship:",
     "",
     "  Demo (90 seconds): https://www.youtube.com/watch?v=7ksWSDN4As4",
     "  Code:              https://github.com/alexanxin/tally-vault",
-    "  Live x402 endpoint: https://tally.lll.mk/api/signal",
     "",
     "Reply to this email if you want to talk early access, integration, or push",
     "back on the design. Goes straight to my inbox.",
@@ -100,11 +95,11 @@ function buildWelcomeHtml(): string {
       </p>
 
       <p style="margin: 0 0 18px 0; color: #c7cdd4;">
-        Tally is a Solana wallet where a contactless bank card becomes the signing key, including expired ones. Built for AI agents that need to spend real money without the vault key ever touching a server.
+        Tally is a Solana wallet where a contactless bank card becomes the signing key, including expired ones.
       </p>
 
       <p style="margin: 0 0 10px 0; color: #c7cdd4;">
-        Three things worth a look before we ship:
+        Two things worth a look before we ship:
       </p>
 
       <ul style="margin: 0 0 22px 0; padding-left: 20px; color: #c7cdd4;">
@@ -113,9 +108,6 @@ function buildWelcomeHtml(): string {
         </li>
         <li style="margin-bottom: 6px;">
           <a href="https://github.com/alexanxin/tally-vault" style="color: #4ade80; text-decoration: none;">Code on GitHub</a>
-        </li>
-        <li style="margin-bottom: 6px;">
-          <a href="https://tally.lll.mk/api/signal" style="color: #4ade80; text-decoration: none;">Live x402 endpoint</a>
         </li>
       </ul>
 
@@ -140,7 +132,7 @@ function buildEmailHtml(email: string): string {
       <div style="background: #111820; padding: 18px; border: 1px solid #1f2a36;">
         <p style="margin: 0 0 12px 0; color: #e5e5e5;">
           <strong style="color: #4ade80; font-family: monospace; font-size: 12px; letter-spacing: 1px;">EMAIL</strong><br>
-          <span style="color: #ffffff; font-family: monospace;">${email}</span>
+          <span style="color: #ffffff; font-family: monospace;">${escapeHtml(email)}</span>
         </p>
         <p style="margin: 0; color: #9aa3ad; font-family: monospace; font-size: 11px;">
           <strong style="color: #4ade80;">RECEIVED</strong> ${ts}
@@ -171,8 +163,15 @@ export async function POST(req: NextRequest) {
   if (!email) {
     return NextResponse.json({ ok: false, error: "email_required" }, { status: 400 });
   }
-  if (email.length > 254 || !EMAIL_REGEX.test(email)) {
+  if (!isEmail(email)) {
     return NextResponse.json({ ok: false, error: "invalid_email" }, { status: 400 });
+  }
+
+  if (!(await allow(kv, "waitlist", clientIp(req.headers), 5, 3600))) {
+    return NextResponse.json(
+      { ok: false, error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": "3600" } },
+    );
   }
 
   if (!smtpConfigured()) {
@@ -244,6 +243,9 @@ export async function POST(req: NextRequest) {
   //    means the user does not get a confirmation, but the signup is
   //    already captured in the ops inbox, so we log and continue rather
   //    than telling the user the whole submission failed.
+  if (!(await firstToday(kv, `welcome:${email}`))) {
+    return NextResponse.json({ ok: true });
+  }
   try {
     await transporter.sendMail({
       from: process.env.EMAIL_FROM!,
