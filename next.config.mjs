@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Allow the API route to be called cross-origin (agent running locally)
+  // Allow the API routes to be called cross-origin
   async headers() {
     return [
       {
@@ -8,7 +8,7 @@ const nextConfig = {
         headers: [
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Access-Control-Allow-Methods", value: "GET, POST, OPTIONS" },
-          { key: "Access-Control-Allow-Headers", value: "Content-Type, X-Tally-Session" },
+          { key: "Access-Control-Allow-Headers", value: "Content-Type" },
         ],
       },
       {

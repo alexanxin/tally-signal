@@ -352,7 +352,6 @@
   <div class="topbar">
     <a class="brand" href="/"><img src="/card-logo.png" alt="Tally" />TALLY</a>
     <div class="topbar-right">
-      <a class="topbar-link hide-sm" href="https://tally.lll.mk/api/signal" target="_blank">Live x402 ↗</a>
       <a class="topbar-link" href="/">Site ↗</a>
     </div>
   </div>
@@ -510,26 +509,13 @@
       <h2 class="reveal">Working code, not a whitepaper.</h2>
       <div class="tgrid reveal">
         <div class="tcard">
-          <div class="tcard-top"><span class="live"></span>Live on mainnet</div>
-          <p>A real x402 endpoint on Solana. A 402, real USDC, anyone can curl it.</p>
-        </div>
-        <div class="tcard">
           <div class="tcard-top">Shipped app</div>
           <p>Card-tap signing for sends, and for any Solana dApp through an in-app browser.</p>
-        </div>
-        <div class="tcard">
-          <div class="tcard-top">Human approval, proven</div>
-          <p>The attestation runs on devnet, with a public verifier at <code>tally.lll.mk/api/attest/verify</code>.</p>
         </div>
         <div class="tcard">
           <div class="tcard-top">Upstream</div>
           <p>Contributing to the x402 payment spec and Solana's on-chain allowance programs.</p>
         </div>
-      </div>
-      <div class="curl reveal">
-        <code>curl -i https://tally.lll.mk/api/signal</code>
-        <span class="out">→ HTTP/2 402 · x-payment-amount: 0.1 · USDC</span>
-        <button class="copy-btn" onclick="copyCmd(this, 'curl -i https://tally.lll.mk/api/signal')">Copy</button>
       </div>
     </div>
     <div class="count"></div>
@@ -549,7 +535,7 @@
         <div class="rstep">
           <div class="rstep-num">02</div>
           <h3>Mainnet</h3>
-          <p>The full agent-payment flow live, beyond the signal endpoint.</p>
+          <p>The full agent-payment flow live.</p>
         </div>
         <div class="rstep">
           <div class="rstep-num">03</div>
@@ -561,7 +547,6 @@
       <div class="links reveal">
         <a href="https://tally.lll.mk" target="_blank">tally.lll.mk</a>
         <a href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo ↗</a>
-        <a href="https://tally.lll.mk/api/signal" target="_blank">x402 endpoint ↗</a>
         <a href="https://x.com/tallyvault" target="_blank">@tallyvault ↗</a>
       </div>
     </div>

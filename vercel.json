@@ -1,10 +1,5 @@
 {
   "framework": "nextjs",
   "buildCommand": "next build",
-  "outputDirectory": ".next",
-  "functions": {
-    "src/app/api/signal/route.ts": {
-      "maxDuration": 25
-    }
-  }
+  "outputDirectory": ".next"
 }

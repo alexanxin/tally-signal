@@ -71,14 +71,12 @@ function buildWelcomeText(): string {
     "You're on the list. That's the full confirmation.",
     "",
     "Tally is a Solana wallet where a contactless bank card becomes the signing key,",
-    "including expired ones. Built for AI agents that need to spend real money",
-    "without the vault key ever touching a server.",
+    "including expired ones.",
     "",
-    "Three things worth a look before we ship:",
+    "Two things worth a look before we ship:",
     "",
     "  Demo (90 seconds): https://www.youtube.com/watch?v=7ksWSDN4As4",
     "  Code:              https://github.com/alexanxin/tally-vault",
-    "  Live x402 endpoint: https://tally.lll.mk/api/signal",
     "",
     "Reply to this email if you want to talk early access, integration, or push",
     "back on the design. Goes straight to my inbox.",
@@ -100,11 +98,11 @@ function buildWelcomeHtml(): string {
       </p>
 
       <p style="margin: 0 0 18px 0; color: #c7cdd4;">
-        Tally is a Solana wallet where a contactless bank card becomes the signing key, including expired ones. Built for AI agents that need to spend real money without the vault key ever touching a server.
+        Tally is a Solana wallet where a contactless bank card becomes the signing key, including expired ones.
       </p>
 
       <p style="margin: 0 0 10px 0; color: #c7cdd4;">
-        Three things worth a look before we ship:
+        Two things worth a look before we ship:
       </p>
 
       <ul style="margin: 0 0 22px 0; padding-left: 20px; color: #c7cdd4;">
@@ -113,9 +111,6 @@ function buildWelcomeHtml(): string {
         </li>
         <li style="margin-bottom: 6px;">
           <a href="https://github.com/alexanxin/tally-vault" style="color: #4ade80; text-decoration: none;">Code on GitHub</a>
-        </li>
-        <li style="margin-bottom: 6px;">
-          <a href="https://tally.lll.mk/api/signal" style="color: #4ade80; text-decoration: none;">Live x402 endpoint</a>
         </li>
       </ul>
 
