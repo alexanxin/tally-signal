@@ -1,13 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
+import { bearerMatches } from "@/lib/auth";
 import { kv } from "@/lib/kv";
+import { allow, clientIp } from "@/lib/rate-limit";
 
 /**
- * GET /api/stats?key=<STATS_API_KEY>
+ * GET /api/stats   with header   Authorization: Bearer <STATS_API_KEY>
  *
  * Private operator endpoint. Returns the current download counts plus a
  * timestamp for caching. Gated by a single shared secret in the
  * STATS_API_KEY env var. Returns 503 if neither the key env var nor KV
  * are configured, so the endpoint stays invisible to drive-by traffic.
+ * Limited to 20 requests per IP per hour.
  *
  * Not a public dashboard. The counts intentionally stay off start.html
  * (small numbers early on read as weak signal; once volume justifies it
@@ -27,8 +30,14 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const provided = req.nextUrl.searchParams.get("key");
-  if (provided !== expected) {
+  if (!(await allow(kv, "stats", clientIp(req.headers), 20, 3600))) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": "3600" } },
+    );
+  }
+
+  if (!bearerMatches(req.headers.get("authorization"), expected)) {
     return NextResponse.json(
       { error: "unauthorized" },
       { status: 401 },

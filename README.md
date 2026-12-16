@@ -40,15 +40,23 @@ Assets:
 
 **`POST /api/report`** is the bug report button (`public/report-widget.js`, on every page). It forwards the report to Telegram with `TG_TOKEN` and `TG_REPORT_CHAT_ID`, and answers 503 when they are missing.
 
-**`GET /api/stats?key=…`** returns the download counts for the operator. It needs `STATS_API_KEY` and answers 503 without it.
+**`GET /api/stats`** returns the download counts for the operator. Send the key as a header (the old `?key=` query string no longer works):
+
+```bash
+curl -H "Authorization: Bearer $STATS_API_KEY" https://tally.lll.mk/api/stats
+```
+
+It needs `STATS_API_KEY` and answers 503 without it.
 
 **`POST /api/waitlist`** is the website signup. It validates the email and notifies the operator over SMTP. Backs the waitlist form on every page, and includes a honeypot field for basic bot filtering.
+
+With KV configured, requests are limited per IP per hour (waitlist 5, report 10, stats 20) and the waitlist welcome email goes to an address at most once a day. Without KV nothing is limited.
 
 **Environment variables**:
 
 | Variable | Used by | Description |
 |----------|---------|-------------|
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | download counter | Vercel KV (Upstash Redis). The counter is best-effort; downloads work even if KV is unavailable. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | download counter, rate limits | Vercel KV (Upstash Redis). Best-effort; downloads and forms work even if KV is unavailable. |
 | `EMAIL_SERVER_HOST` / `_PORT` / `_USER` / `_PASSWORD` | waitlist, download notify | SMTP transport (nodemailer). |
 | `EMAIL_FROM` | waitlist, download notify | From address for outgoing mail. |
 | `WAITLIST_TO_EMAIL` | waitlist, download notify | Operator inbox for signup and download notifications. |
