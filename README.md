@@ -13,7 +13,7 @@ Tally is a Solana wallet for Android. You sign in one of two ways:
 - **Phone vault.** Tap any contactless bank card (or a Tally NFC tag) and add your fingerprint. The signing key is rebuilt in RAM for under half a second and wiped. No seed phrase is stored on the phone.
 - **Sigly.** Our own hardware signer. The key stays on the device, and you approve every payment on its screen. Tally is its companion app.
 
-Version 1.18.0 (December 2026) made Tally a pure wallet. The agent features (agent budgets, session wallets, Telegram approvals, x402 payments from the app) are retired. The server endpoints and pages that served them have been removed from this site.
+Version 1.18.0 (December 2026) made Tally a pure wallet. The agent features (agent budgets, session wallets, Telegram approvals, x402 payments from the app) are retired. This site no longer has any of that: the paid signal endpoints, x402, attestation, the integration and x402 pages and the pitch deck are all gone, and the repo is only the Tally and Sigly website. (The repo name `tally-signal` is a leftover from the agent days.)
 
 ---
 
@@ -24,7 +24,6 @@ Version 1.18.0 (December 2026) made Tally a pure wallet. The agent features (age
 | `public/start.html` | `/` | Home: parallax hero, how it works, Sigly, why agents are gone, what's new, dev log, roadmap, waitlist |
 | `public/screenshots.html` | `/screenshots.html` | App screenshots (list at the bottom of the file, images in `public/screenshots/`) |
 | `public/story.html` | `/story.html` | The story behind Tally |
-| `public/deck.html` | `/deck.html` | Pitch deck |
 
 Assets:
 

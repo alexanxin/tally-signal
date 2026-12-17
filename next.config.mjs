@@ -34,9 +34,6 @@ const nextConfig = {
       beforeFiles: [
         { source: "/", destination: "/start.html" },
       ],
-      afterFiles: [
-        { source: "/deck", destination: "/deck.html" },
-      ],
     };
   },
 };

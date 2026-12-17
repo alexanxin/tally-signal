@@ -343,7 +343,6 @@
     <div class="nav-right">
       <a class="nav-link" href="/screenshots.html">Screenshots</a>
       <a class="nav-link" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo Video ↗</a>
-      <a class="nav-link" href="/deck.html" target="_blank">Deck ↗</a>
       <div class="nav-dropdown" id="navDownloadDropdown">
         <button class="nav-dropdown-toggle nav-link-highlight" onclick="toggleNavDropdown()">
           Download
@@ -367,7 +366,6 @@
     <div class="nav-mobile-menu" id="navMobileMenu">
       <a class="nav-link" href="/screenshots.html">Screenshots</a>
       <a class="nav-link" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo Video ↗</a>
-      <a class="nav-link" href="/deck.html" target="_blank">Deck ↗</a>
       <a class="nav-link" href="/tally-debug.apk" download>Download APK ↓</a>
       <a class="nav-link" href="/tally-debug-mock-nfc.apk" download>Mock NFC APK ↓</a>
       <a class="nav-link" href="https://github.com/alexanxin/tally-vault" target="_blank">GitHub ↗</a>
@@ -406,26 +404,6 @@
       <p>Combine the card-derived shard with a biometric-gated shard from the Android Keystore and you have a clean 2-of-2: something you have and something you are. Neither alone is worth anything. Together, they reconstruct the master seed in RAM. <span class="mono-inline">Argon2id</span> with 32 iterations and 2MB memory hardness, XOR'd with the biometric shard, into an Ed25519 keypair. Under 500ms, then it's wiped. Nothing in plaintext on the device, nothing on any server, ever.</p>
 
       <div class="pullquote">The security model isn't "we protect your key really well." It's "the key doesn't exist long enough to steal."</div>
-
-      <h2>Why this matters for AI agents</h2>
-
-      <p>Once the signing flow was working, the next obvious question was: what do you do with a clean authorization primitive?</p>
-
-      <p>AI agents need to spend money. The standard approach is to give the agent a private key and hope nothing goes wrong. That's not paranoia, that's just how every agent wallet works today. The key lives somewhere, and wherever it lives is the attack surface.</p>
-
-      <p>Tally's approach: the agent gets a session wallet with a fixed budget. To fund it, you tap your card once. The agent spends from the session wallet, never touches the vault. When the task ends, everything sweeps back automatically. The session key exists, does its job, and becomes worthless.</p>
-
-      <p>The card tap is the authorization. Not a password. Not a seed phrase. A physical object in your hand, combined with your fingerprint, producing a cryptographic proof that you were present and you said yes.</p>
-
-      <h2>What's live right now</h2>
-
-      <p>When an agent hits a paywalled API and gets a 402 back, it doesn't stop. It calls Tally's Python skill to request funding. The skill sends a Telegram notification to your phone with the amount and a description of what the agent is trying to do.</p>
-
-      <p>You tap the button in that message. It opens a deep link directly into the Tally app, showing a confirmation screen with the amount and the request details. No password, no seed phrase. You tap your card. That's the approval.</p>
-
-      <p>The session wallet was already set up when you connected the agent in the Tally app. You copied the .env block once, dropped it into the agent's integration folder, and that's it. The agent knows its wallet. When the card tap approves the spend, funds move to that wallet. The agent monitors on-chain, picks up the balance, and retries the paywalled request. When the task ends, remaining funds sweep back to the vault automatically.</p>
-
-      <p>The full agent lifecycle is confirmed on Solana mainnet: fund, task, return. Real USDC, real verification, real sweep.</p>
 
       <p>The card in your pocket was always a signing key. Tally is the software that finally uses it.</p>
 
