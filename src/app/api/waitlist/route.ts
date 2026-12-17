@@ -18,7 +18,7 @@ import { allow, clientIp, firstToday } from "@/lib/rate-limit";
  * and one welcome email per address per day, since anyone can type someone
  * else's address into the form. A honeypot field filters basic bots.
  *
- * Env vars (set in Vercel for tally-signal; same names as the lll.mk
+ * Env vars (set in Vercel for the Tally website; same names as the lll.mk
  * contact form so a single set of SMTP credentials works for both projects):
  *
  *   EMAIL_SERVER_HOST       SMTP host (e.g. smtp.fastmail.com)
