@@ -9,7 +9,7 @@ const FONTS =
 const URL = "https://tally.lll.mk/sigly";
 const TITLE = "Sigly: post-quantum Solana hardware wallet (ML-DSA-44)";
 const DESCRIPTION =
-  "Sigly, an ESP32 Solana hardware wallet, signed a transaction with post-quantum ML-DSA-44 (Dilithium, SIMD-0759). Edgenet finalized it. Signing takes ~60 ms.";
+  "Sigly, an open-source ESP32 Solana hardware wallet, signs post-quantum ML-DSA-44 (Dilithium, SIMD-0759) transactions in ~60 ms. Finalized on Solana Edgenet.";
 
 const REPO = "https://github.com/alexanxin/esp32-solana-signer";
 const RELEASE = "https://github.com/alexanxin/esp32-solana-signer/releases/tag/v0.5.0";
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "post-quantum Solana wallet",
+    "open-source Solana hardware wallet",
+    "open-source hardware wallet",
     "quantum-resistant hardware wallet",
     "post-quantum crypto wallet",
     "post-quantum hardware wallet",
@@ -66,11 +68,13 @@ const jsonLd = {
       "@id": `${URL}#sigly`,
       name: "Sigly",
       description:
-        "Firmware that turns an ESP32 touchscreen board into a Solana hardware wallet. Works as a Ledger over Bluetooth with Phantom, Solflare and Jupiter Mobile, and signs post-quantum ML-DSA-44 (FIPS 204) transactions on Solana's Edgenet.",
+        "Open-source firmware that turns an ESP32 touchscreen board into a Solana hardware wallet. Works as a Ledger over Bluetooth with Phantom, Solflare and Jupiter Mobile, and signs post-quantum ML-DSA-44 (FIPS 204) transactions on Solana's Edgenet.",
       url: URL,
       applicationCategory: "SecurityApplication",
       operatingSystem: "ESP32",
       softwareVersion: "0.5.0",
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      isAccessibleForFree: true,
       downloadUrl: RELEASE,
       releaseNotes: RELEASE,
       sameAs: [REPO],
@@ -147,11 +151,11 @@ export default function SiglyPage() {
             </a>
           </div>
 
-          <h2 className={s.h2}>Sigly, a Solana hardware wallet on an ESP32 board</h2>
+          <h2 className={s.h2}>Sigly, an open-source Solana hardware wallet on an ESP32 board</h2>
           <p>
             Sigly turns a cheap ESP32 touchscreen board, the one people call the CYD, into a Solana hardware wallet.
             Phantom, Solflare and Jupiter Mobile see it as a Ledger over Bluetooth. It works on Solana mainnet today,
-            with normal Ed25519 signatures. It is in beta.
+            with normal Ed25519 signatures. It is open source, and it is in beta.
           </p>
           <p>
             <strong>The key never leaves the board.</strong> Every send is shown on its screen, and you press and
@@ -245,7 +249,7 @@ export default function SiglyPage() {
           <ul className={s.links}>
             <li>
               <a href={REPO} target="_blank" rel="noopener">
-                Read the Sigly code on GitHub <span>github ↗</span>
+                Sigly&apos;s open-source code on GitHub <span>github ↗</span>
               </a>
             </li>
             <li>

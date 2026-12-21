@@ -7,7 +7,7 @@
 - [Home](https://tally.lll.mk/): what Tally does, how signing works, Sigly, what is new in 1.18.0, dev log and roadmap
 - [Screenshots](https://tally.lll.mk/screenshots.html): the main screens of Tally 1.18.0
 - [Story](https://tally.lll.mk/story.html): why a bank card can be a signing key
-- [Sigly: post-quantum Solana hardware wallet](https://tally.lll.mk/sigly): Sigly signed a Solana transaction with ML-DSA-44 (FIPS 204, formerly Dilithium, the post-quantum signature in SIMD-0759), finalized on Edgenet; measured numbers and limits
+- [Sigly: open-source post-quantum Solana hardware wallet](https://tally.lll.mk/sigly): Sigly signed a Solana transaction with ML-DSA-44 (FIPS 204, formerly Dilithium, the post-quantum signature in SIMD-0759), finalized on Edgenet; measured numbers and limits
 
 ## Key facts
 
