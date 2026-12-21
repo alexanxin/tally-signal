@@ -1435,7 +1435,7 @@
       .section-heading { font-size: 1.5rem; }
     }
       /* ---- 1.18.0 sections ---- */
-    .hero-blurb a, .sigly-copy a { color: var(--green); text-underline-offset: 3px; }
+    .hero-blurb a, .sigly-copy a, .spec-v a, .roadmap-desc a { color: var(--green); text-underline-offset: 3px; }
     .screens-section {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
       padding: 56px 0 72px; align-items: start;
@@ -1614,7 +1614,7 @@
       <a class="nav-link" href="/screenshots.html">Screenshots</a>
       <a class="nav-link" href="#devlog">Dev log</a>
       <a class="nav-link" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo Video ↗</a>
-      <a class="nav-link nav-link-highlight" href="#sigly">Sigly</a>
+      <a class="nav-link nav-link-highlight" href="/sigly">Sigly</a>
       <div class="nav-dropdown" id="navDownloadDropdown">
         <button class="nav-dropdown-toggle nav-link-highlight" onclick="toggleNavDropdown()">
           Download
@@ -1642,7 +1642,7 @@
       <a class="nav-link" href="/screenshots.html">Screenshots</a>
       <a class="nav-link" href="#devlog">Dev log</a>
       <a class="nav-link" href="https://youtu.be/7ksWSDN4As4" target="_blank">Demo Video ↗</a>
-      <a class="nav-link" href="#sigly">Sigly</a>
+      <a class="nav-link" href="/sigly">Sigly</a>
       <a class="nav-link" href="#waitlist" data-waitlist-trigger>Waitlist ↓</a>
       <a class="nav-link" href="/api/download/android">Android APK ↓</a>
       <a class="nav-link" href="/api/download/android-mock">Android Mock ↓</a>
@@ -1772,12 +1772,13 @@
         <h2 class="sigly-heading">A hardware signer we built for Tally.</h2>
         <p>Sigly is a small device with its own touch screen. It holds your key, shows you what you are about to sign, and waits for your finger. Your phone only ever sees the signature.</p>
         <p>We designed it in-house, firmware and all. It is in early testing now. If you want one when they are ready, <a href="#waitlist" data-waitlist-trigger>join the waitlist</a>.</p>
+        <p>New: Sigly now signs Solana transactions with <span style="white-space: nowrap">ML-DSA-44</span>, a post-quantum signature. <a href="/sigly">Read about post-quantum signing on Sigly</a>.</p>
       </div>
       <ul class="sigly-specs">
         <li><span class="spec-k">PIN</span><span class="spec-v">Letters, numbers and symbols, not four digits. Too many wrong tries and it wipes itself.</span></li>
         <li><span class="spec-k">Wallets</span><span class="spec-v">Several wallets on one Sigly, each behind its own PIN. Tally follows the one you unlock.</span></li>
         <li><span class="spec-k">Approval</span><span class="spec-v">Amount and recipient on Sigly's own screen. A hacked phone can't change what you approve.</span></li>
-        <li><span class="spec-k">Post-quantum</span><span class="spec-v">Falcon-512 signatures on the device, ready for Solana's quantum-safe recovery keys.</span></li>
+        <li><span class="spec-k">Post-quantum</span><span class="spec-v"><span style="white-space: nowrap">ML-DSA-44</span> and Falcon-512 on the device. On 21 December 2026 it signed a Solana transaction on Edgenet, a test network. <a href="/sigly">How post-quantum signing works on Sigly</a>.</span></li>
         <li><span class="spec-k">Alarms</span><span class="spec-v">It speaks up when something about your vault looks wrong.</span></li>
         <li><span class="spec-k">Backup</span><span class="spec-v">Standard 24 words. Your funds never depend on the device surviving.</span></li>
       </ul>
@@ -2185,6 +2186,13 @@
         <div class="roadmap-item">
           <span class="roadmap-tag roadmap-tag-planned">Planned</span>
           <div class="roadmap-body">
+            <div class="roadmap-title">Post-quantum sends through Sigly</div>
+            <div class="roadmap-desc">Sigly already signs Solana transactions with ML-DSA-44 on Edgenet, a test network. Tally gets post-quantum sends through Sigly next. Solana mainnet does not accept ML-DSA signatures yet. <a href="/sigly">Details</a>.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <span class="roadmap-tag roadmap-tag-planned">Planned</span>
+          <div class="roadmap-body">
             <div class="roadmap-title">Quantum-safe recovery key</div>
             <div class="roadmap-desc">Solana is adding post-quantum recovery keys. Once the format is public, Sigly's Falcon-512 key registers as yours, so a future quantum computer can't take your funds.</div>
           </div>
@@ -2309,6 +2317,7 @@
       <div class="footer-links">
         <a class="footer-link" href="/story.html">Story</a>
         <a class="footer-link" href="/screenshots.html">Screenshots</a>
+        <a class="footer-link" href="/sigly">Sigly</a>
         <a class="footer-link" href="https://github.com/alexanxin/tally-vault" target="_blank">Repo</a>
         <a class="footer-icon-link" href="https://x.com/tallyvault" target="_blank" aria-label="@tallyvault on X">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
