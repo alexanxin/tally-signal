@@ -135,7 +135,7 @@ export default function SiglyPage() {
         <div className={s.body}>
           <p className={s.lead}>
             On 21 December 2026, Sigly signed a Solana transaction with <span className={s.nb}>ML-DSA-44</span>, a post-quantum signature.
-            We approved it on Sigly&apos;s screen, it went to the phone over Bluetooth, and Solana&apos;s Edgenet
+            We approved it on Sigly&apos;s screen, it was sent over Bluetooth, and Solana&apos;s Edgenet
             finalized it.
           </p>
 
@@ -245,7 +245,7 @@ export default function SiglyPage() {
           <ul className={s.links}>
             <li>
               <a href={REPO} target="_blank" rel="noopener">
-                Sigly source code on GitHub <span>github ↗</span>
+                Read the Sigly code on GitHub <span>github ↗</span>
               </a>
             </li>
             <li>
