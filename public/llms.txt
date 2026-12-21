@@ -7,12 +7,13 @@
 - [Home](https://tally.lll.mk/): what Tally does, how signing works, Sigly, what is new in 1.18.0, dev log and roadmap
 - [Screenshots](https://tally.lll.mk/screenshots.html): the main screens of Tally 1.18.0
 - [Story](https://tally.lll.mk/story.html): why a bank card can be a signing key
+- [Sigly: open-source post-quantum Solana hardware wallet](https://tally.lll.mk/sigly): Sigly signed a Solana transaction with ML-DSA-44 (FIPS 204, formerly Dilithium, the post-quantum signature in SIMD-0759), finalized on Edgenet; measured numbers and limits
 
 ## Key facts
 
 - Platform: Android. Download: https://tally.lll.mk/api/download/android
 - Phone vault: half of the key comes from your card, half from your fingerprint; the key is rebuilt in memory to sign and then wiped.
-- Sigly: shows the amount and recipient on its own screen; the key never leaves the device. Several wallets per device, each behind its own PIN. Falcon-512 post-quantum signatures.
+- Sigly: shows the amount and recipient on its own screen; the key never leaves the device. Several wallets per device, each behind its own PIN. Post-quantum: on 21 December 2026 Sigly signed a Solana v2 transaction with ML-DSA-44 (FIPS 204), and Edgenet finalized it; signing takes about 60 ms on a classic ESP32. Test networks only: Solana mainnet does not accept ML-DSA signatures yet, and Sigly is not audited. It also signs Falcon-512 for an experimental vault. Code: https://github.com/alexanxin/esp32-solana-signer
 - Backup: standard 24 words.
 - Swaps go through Jupiter with no Tally fee. A built-in browser opens Solana apps.
 - No ads, sponsored tokens, quests or feeds: Home opens on your balance and Send/Receive.
