@@ -7,37 +7,25 @@ const FONTS =
   "https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap";
 
 const URL = "https://tally.lll.mk/sigly";
-const TITLE = "Sigly: post-quantum Solana hardware wallet (ML-DSA-44)";
+const TITLE = "Sigly in Tally: phone wallet plus hardware signer";
 const DESCRIPTION =
-  "Sigly, an open-source ESP32 Solana hardware wallet, signs post-quantum ML-DSA-44 (Dilithium, SIMD-0759) transactions in ~60 ms. Finalized on Solana Edgenet.";
+  "Tally is the Solana wallet on your phone. Sigly is a small hardware signer that holds your key. Tally builds the send, you approve it on Sigly.";
 
+const SITE = "https://alexanxin.github.io/esp32-solana-signer/";
+const MINI = `${SITE}mini/`;
+const PQ = `${SITE}#post-quantum`;
 const REPO = "https://github.com/alexanxin/esp32-solana-signer";
-const RELEASE = "https://github.com/alexanxin/esp32-solana-signer/releases/tag/v0.5.0";
-const PQ_DOC = "https://github.com/alexanxin/esp32-solana-signer/blob/main/docs/post-quantum.md";
-const TX_SIG = "12a30c59d4daa2b7f4722290f73a4414db2a8411e7d0c1d586e580eb4c403990";
-const TX_URL = `https://explorer.solana.com/tx/${TX_SIG}?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com`;
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    "post-quantum Solana wallet",
-    "open-source Solana hardware wallet",
-    "open-source hardware wallet",
-    "quantum-resistant hardware wallet",
-    "post-quantum crypto wallet",
-    "post-quantum hardware wallet",
-    "ML-DSA wallet",
-    "ML-DSA-44",
-    "FIPS 204",
-    "Dilithium Solana",
-    "CRYSTALS-Dilithium",
-    "SIMD-0759",
-    "Falcon-512",
-    "Solana hardware wallet",
-    "ESP32 hardware wallet",
     "Sigly",
     "Tally",
+    "Solana hardware wallet",
+    "open-source Solana hardware wallet",
+    "ESP32 hardware wallet",
+    "Solana wallet with hardware signer",
   ],
   alternates: { canonical: URL },
   icons: { icon: [{ url: "/favicon.ico" }, { url: "/favicon-32.png", type: "image/png", sizes: "32x32" }], apple: "/apple-touch-icon.png" },
@@ -49,6 +37,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     locale: "en_US",
     publishedTime: "2026-12-21",
+    modifiedTime: "2026-12-23",
   },
   twitter: {
     card: "summary_large_image",
@@ -68,25 +57,19 @@ const jsonLd = {
       "@id": `${URL}#sigly`,
       name: "Sigly",
       description:
-        "Open-source firmware that turns an ESP32 touchscreen board into a Solana hardware wallet. Works as a Ledger over Bluetooth with Phantom, Solflare and Jupiter Mobile, and signs post-quantum ML-DSA-44 (FIPS 204) transactions on Solana's Edgenet.",
-      url: URL,
+        "Open-source firmware that turns an ESP32 board into a Solana hardware signer. Tally, the Solana wallet on your phone, builds the send and passes it to Sigly over Bluetooth; you approve it on Sigly and the key never leaves the device.",
+      url: SITE,
       applicationCategory: "SecurityApplication",
       operatingSystem: "ESP32",
-      softwareVersion: "0.5.0",
       license: "https://www.apache.org/licenses/LICENSE-2.0",
       isAccessibleForFree: true,
-      downloadUrl: RELEASE,
-      releaseNotes: RELEASE,
       sameAs: [REPO],
       image: "https://tally.lll.mk/sigly-sign-flow.png",
       featureList: [
-        "Solana hardware wallet on an ESP32 touchscreen board",
-        "Seen as a Ledger over Bluetooth by Phantom, Solflare and Jupiter Mobile",
-        "Ed25519 signing on Solana mainnet",
-        "ML-DSA-44 (FIPS 204) post-quantum signing, Solana SIMD-0759, on Edgenet",
-        "Falcon-512 signing for an experimental vault",
+        "Solana hardware signer on an ESP32 board",
+        "Works with Tally over Bluetooth",
         "Every send shown on the device screen; press and hold to approve",
-        "Post-quantum key derived from the same 24 recovery words",
+        "The key never leaves the device",
       ],
       publisher: { "@id": "https://tally.lll.mk/#org" },
     },
@@ -98,13 +81,14 @@ const jsonLd = {
       description: DESCRIPTION,
       inLanguage: "en",
       datePublished: "2026-12-21",
+      dateModified: "2026-12-23",
       isPartOf: { "@id": "https://tally.lll.mk/#website" },
       about: { "@id": `${URL}#sigly` },
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Tally", item: "https://tally.lll.mk/" },
-          { "@type": "ListItem", position: 2, name: "Sigly", item: URL },
+          { "@type": "ListItem", position: 2, name: "Sigly in Tally", item: URL },
         ],
       },
     },
@@ -126,40 +110,38 @@ export default function SiglyPage() {
       <SiteNav />
 
       <main className={s.article}>
-        <div className={s.tag}>Sigly · 21 December 2026</div>
+        <div className={s.tag}>Sigly · with Tally</div>
 
         <h1 className={s.headline}>
-          Post-quantum Solana signing,
+          Tally and Sigly,
           <br />
-          <em>on a real hardware wallet.</em>
+          <em>working together.</em>
         </h1>
 
-        <div className={s.byline}>ML-DSA-44 &nbsp;·&nbsp; SIMD-0759 &nbsp;·&nbsp; Sigly v0.5.0</div>
+        <div className={s.byline}>Phone wallet &nbsp;·&nbsp; Hardware signer &nbsp;·&nbsp; Solana</div>
 
         <div className={s.body}>
           <p className={s.lead}>
-            On 21 December 2026, Sigly signed a Solana transaction with <span className={s.nb}>ML-DSA-44</span>, a post-quantum signature.
-            We approved it on Sigly&apos;s screen, it was sent over Bluetooth, and Solana&apos;s Edgenet
-            finalized it.
+            Tally is the wallet on your phone. Sigly is a small hardware signer that holds your key. Tally shows
+            your balance and builds the send. Sigly is where you approve it.
           </p>
 
-          <div className={s.proof}>
-            <div className={s.proofLabel}>Finalized on Edgenet</div>
-            <div className={s.proofHash}>{TX_SIG}</div>
-            <a className={s.proofLink} href={TX_URL} target="_blank" rel="noopener">
-              See the ML-DSA-44 transaction on Solana Explorer ↗
+          <div className={s.hub}>
+            <div className={s.hubLabel}>Everything about Sigly</div>
+            <div className={s.hubTitle}>
+              Sigly has its own site: the boards, the lock, post-quantum signing and what is tested.
+            </div>
+            <p>The full, up-to-date story lives there, so it only has to be kept right in one place.</p>
+            <a className={s.hubBtn} href={SITE} target="_blank" rel="noopener">
+              Go to the Sigly site ↗
             </a>
           </div>
 
-          <h2 className={s.h2}>Sigly, an open-source Solana hardware wallet on an ESP32 board</h2>
+          <h2 className={s.h2}>How a send works</h2>
           <p>
-            Sigly turns a cheap ESP32 touchscreen board, the one people call the CYD, into a Solana hardware wallet.
-            Phantom, Solflare and Jupiter Mobile see it as a Ledger over Bluetooth. It works on Solana mainnet today,
-            with normal Ed25519 signatures. It is open source, and it is in beta.
-          </p>
-          <p>
-            <strong>The key never leaves the board.</strong> Every send is shown on its screen, and you press and
-            hold to approve it.
+            You start a send in Tally. Tally passes it to Sigly over Bluetooth. Sigly shows the amount and the full
+            address on its own screen, and you press and hold to approve. Sigly signs, and Tally sends it to the
+            network. <strong>The key never leaves Sigly.</strong>
           </p>
 
           <figure className={s.figure}>
@@ -176,95 +158,53 @@ export default function SiglyPage() {
             <figcaption>A send on Sigly: check the amount and the address, press and hold, done.</figcaption>
           </figure>
 
-          <h2 className={s.h2}>ML-DSA-44, the post-quantum signature in Solana&apos;s SIMD-0759</h2>
-          <p>
-            ML-DSA-44 is a signature standard, FIPS 204. It used to be called CRYSTALS-Dilithium. Solana&apos;s
-            typed-signer proposal, <span className={s.mono}>SIMD-0759</span>, uses it as its post-quantum signature.
-          </p>
-          <p>
-            Sigly signed a Solana v2 transaction with it. The whole path is the normal one: the transaction is shown
-            on Sigly&apos;s screen, you approve it there, the signature goes over Bluetooth, and the network checks it.
-          </p>
-          <p>
-            So on Edgenet, Sigly is a quantum-resistant hardware wallet: it signs with a post-quantum key, and that
-            key never leaves the board either. It also signs Falcon-512 (FIPS 206 draft) for an experimental vault.
-          </p>
-
-          <h2 className={s.h2}>Post-quantum signing on an ESP32: the numbers</h2>
-          <p>All numbers come from the board itself: a classic ESP32 at 240 MHz, with no PSRAM.</p>
+          <h2 className={s.h2}>Two boards</h2>
           <ul className={s.specs}>
             <li>
-              <span className={s.specK}>Signing</span>
+              <span className={s.specK}>Sigly</span>
               <span className={s.specV}>
-                <strong>About 60 ms</strong> most of the time. 36 to 302 ms over 5 runs.
+                <strong>The one with a screen.</strong> You see what you sign. Use this one for real money.
               </span>
             </li>
             <li>
-              <span className={s.specK}>Key</span>
+              <span className={s.specK}>Sigly Mini</span>
               <span className={s.specV}>
-                Made from the same 24 recovery words in <strong>about 100 ms</strong>. There is no second backup to keep.
+                <strong>The thumb-sized one, no screen.</strong> You check the send in your wallet app and press one
+                button. For small amounts. Tally unlocks it with a passphrase.
               </span>
-            </li>
-            <li>
-              <span className={s.specK}>Secret key</span>
-              <span className={s.specV}>
-                In memory only while one signature is made, then wiped.
-              </span>
-            </li>
-            <li>
-              <span className={s.specK}>Stack</span>
-              <span className={s.specV}>About 12 KB.</span>
-            </li>
-            <li>
-              <span className={s.specK}>Firmware</span>
-              <span className={s.specV}>About 24 KB more.</span>
-            </li>
-            <li>
-              <span className={s.specK}>Transaction</span>
-              <span className={s.specV}>3,898 bytes, signed.</span>
             </li>
           </ul>
 
-          <h2 className={s.h2}>Limits of post-quantum signing today</h2>
           <div className={s.limits}>
-            <div className={s.limitsTitle}>Read this before you try it</div>
+            <div className={s.limitsTitle}>In development</div>
             <ul>
               <li>
-                Post-quantum signing is for test networks only (Edgenet). Solana mainnet does not accept ML-DSA
-                signatures yet.
+                The Sigly Mini lock and the Tally unlock screen are not in a public release yet. Post-quantum sends
+                from Tally are on the way too, and work on test networks only.
               </li>
-              <li>Sigly has not been audited.</li>
-              <li>Sigly is in beta.</li>
             </ul>
           </div>
 
-          <h2 className={s.h2}>Post-quantum sends in Tally, through Sigly</h2>
-          <p>
-            Tally is the phone wallet that works with Sigly. Post-quantum sends through Sigly are coming to Tally
-            next. Until then, Tally sends from Sigly with Ed25519 on mainnet, and you approve each one on the
-            device. <a href="/#sigly">How Tally and Sigly work together</a>.
-          </p>
-
-          <h2 className={s.h2}>Sigly code, release and post-quantum notes</h2>
+          <h2 className={s.h2}>Where to read more</h2>
           <ul className={s.links}>
             <li>
+              <a href={SITE} target="_blank" rel="noopener">
+                The Sigly site <span>github pages ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href={MINI} target="_blank" rel="noopener">
+                Sigly Mini <span>github pages ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href={PQ} target="_blank" rel="noopener">
+                Post-quantum signing on Sigly, with the Edgenet transaction <span>github pages ↗</span>
+              </a>
+            </li>
+            <li>
               <a href={REPO} target="_blank" rel="noopener">
-                Sigly&apos;s open-source code on GitHub <span>github ↗</span>
-              </a>
-            </li>
-            <li>
-              <a href={RELEASE} target="_blank" rel="noopener">
-                Sigly v0.5.0 release <span>github ↗</span>
-              </a>
-            </li>
-            <li>
-              <a href={PQ_DOC} target="_blank" rel="noopener">
-                How Sigly signs with ML-DSA-44 and Falcon-512 <span>docs ↗</span>
-              </a>
-            </li>
-            <li>
-              <a href={TX_URL} target="_blank" rel="noopener">
-                The ML-DSA-44 transaction on Edgenet <span>explorer ↗</span>
+                Sigly&apos;s open-source code <span>github ↗</span>
               </a>
             </li>
           </ul>

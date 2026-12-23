@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // 1200×630 share card for /sigly, rendered once at build time.
-export const alt = "Sigly: post-quantum Solana signing with ML-DSA-44 on an ESP32 hardware wallet";
+export const alt = "Sigly in Tally: phone wallet plus hardware signer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -36,7 +36,7 @@ export default async function OgImage() {
               padding: "6px 16px",
             }}
           >
-            SIGLY · ML-DSA-44 · SIMD-0759
+            SIGLY · WITH TALLY
           </div>
           <div style={{ display: "flex", color: "#78909c", fontSize: 22, letterSpacing: 2 }}>tally.lll.mk/sigly</div>
         </div>
@@ -52,11 +52,11 @@ export default async function OgImage() {
             color: "#f0f4f8",
           }}
         >
-          <span>Post-quantum Solana signing,</span>
-          <span style={{ color: "#4ade80" }}>on a real hardware wallet.</span>
+          <span>Tally and Sigly,</span>
+          <span style={{ color: "#4ade80" }}>working together.</span>
         </div>
         <div style={{ display: "flex", marginTop: 18, fontSize: 26, color: "#b0bec5" }}>
-          Signed on an ESP32 in about 60 ms. Finalized on Solana Edgenet.
+          The wallet on your phone. The key on a small signer.
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
