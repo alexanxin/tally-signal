@@ -15,6 +15,7 @@ const SITE = "https://alexanxin.github.io/esp32-solana-signer/";
 const MINI = `${SITE}mini/`;
 const PQ = `${SITE}#post-quantum`;
 const REPO = "https://github.com/alexanxin/esp32-solana-signer";
+const FW = `${REPO}/releases/tag/v0.6.0`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -175,12 +176,19 @@ export default function SiglyPage() {
             </li>
           </ul>
 
+          <p>
+            Tally 1.19.0 unlocks the Sigly Mini: with a passphrase, or with your fingerprint if you tick the box,
+            and you choose how fast it locks itself. The lock needs Sigly firmware{" "}
+            <a href={FW} target="_blank" rel="noopener">v0.6.0</a>.
+          </p>
+
           <div className={s.limits}>
-            <div className={s.limitsTitle}>In development</div>
+            <div className={s.limitsTitle}>Preview, test network only</div>
             <ul>
               <li>
-                The Sigly Mini lock and the Tally unlock screen are not in a public release yet. Post-quantum sends
-                from Tally are on the way too, and work on test networks only.
+                Tally 1.19.0 has a preview of post-quantum sends: a tick box on the Sigly page in the app. It works on
+                Solana&apos;s edgenet test network only, with the Sigly that has a screen, and never uses real money.
+                It is not an everyday feature.
               </li>
             </ul>
           </div>
