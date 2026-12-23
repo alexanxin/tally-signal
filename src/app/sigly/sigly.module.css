@@ -463,7 +463,7 @@
 @media (max-width: 640px) {
   .nav, .article, .footer { padding-left: 20px; padding-right: 20px; }
   .article { padding-top: 44px; }
-  .byline { margin-bottom: 36px; padding-bottom: 24px; }
+  .byline { margin-bottom: 36px; padding-bottom: 24px; font-size: 0.62rem; letter-spacing: 0.8px; white-space: nowrap; }
   .h2 { margin-top: 48px; }
   .specs li { grid-template-columns: 1fr; gap: 2px; }
   .specK { padding-top: 0; }

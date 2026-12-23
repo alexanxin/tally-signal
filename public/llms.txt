@@ -13,7 +13,7 @@
 
 - Platform: Android. Download: https://tally.lll.mk/api/download/android
 - Phone vault: half of the key comes from your card, half from your fingerprint; the key is rebuilt in memory to sign and then wiped.
-- Sigly: shows the amount and recipient on its own screen; the key never leaves the device. Several wallets per device, each behind its own PIN. Post-quantum: on 21 December 2026 Sigly signed a Solana v2 transaction with ML-DSA-44 (FIPS 204), and Edgenet finalized it; signing takes about 60 ms on a classic ESP32. Test networks only: Solana mainnet does not accept ML-DSA signatures yet, and Sigly is not audited. It also signs Falcon-512 for an experimental vault. Code: https://github.com/alexanxin/esp32-solana-signer
+- Sigly: Tally is the phone wallet; Sigly (with a screen, for real money) and Sigly Mini (no screen, for small amounts) are the hardware signers it works with. Tally builds the send, you approve it on the signer, and the key never leaves the signer. The Sigly Mini lock and the Tally unlock screen are in development, not in a public release yet. Everything about Sigly: https://alexanxin.github.io/esp32-solana-signer/ (Mini: https://alexanxin.github.io/esp32-solana-signer/mini/). Code: https://github.com/alexanxin/esp32-solana-signer
 - Backup: standard 24 words.
 - Swaps go through Jupiter with no Tally fee. A built-in browser opens Solana apps.
 - No ads, sponsored tokens, quests or feeds: Home opens on your balance and Send/Receive.
