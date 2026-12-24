@@ -199,8 +199,9 @@ export default function SiglyPage() {
                 at setup. A Mini set up before v0.6.0 has no passphrase.
               </li>
               <li>
-                A thief can copy the board&apos;s memory and guess your PIN or passphrase on their own computer, with no
-                wipe limit. Use a long one. You type it once, then the board stays open until auto-lock (1, 2, 5 or 10
+                On the device, the Sigly wipes itself after 3 wrong tries and the Mini after 5. But a thief can copy the
+                board&apos;s memory and guess your PIN or passphrase on their own computer, where no wipe applies. Use a
+                long one. You type it once, then the board stays open until auto-lock (1, 2, 5 or 10
                 minutes).
               </li>
               <li>
