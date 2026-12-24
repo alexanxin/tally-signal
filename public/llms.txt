@@ -1,6 +1,6 @@
 # Tally
 
-> Tally is a clean Android wallet for Solana: no ads, no promoted tokens, no feed, and no seed phrase on the phone. You sign with a tap of a contactless bank card plus your fingerprint, or you approve on Sigly, a small hardware signer with its own screen that we built for Tally. Free, Solana mainnet, current version 1.19.0.
+> Tally is a clean Android wallet for Solana: no ads, no promoted tokens, no feed, and no seed phrase on the phone. You sign with a tap of a contactless bank card plus your fingerprint, or you approve on Sigly, a small hardware signer with its own screen that we built for Tally. Free, Solana mainnet, current version 1.19.1.
 
 ## Pages
 
