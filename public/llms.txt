@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Home](https://tally.lll.mk/): what Tally does, how signing works, Sigly, what is new in 1.19.0, dev log and roadmap
+- [Home](https://tally.lll.mk/): what Tally does, how signing works, Sigly, what is new in 1.19.1, dev log and roadmap
 - [Screenshots](https://tally.lll.mk/screenshots.html): the main screens of Tally 1.19.0
 - [Story](https://tally.lll.mk/story.html): why a bank card can be a signing key
 - [Sigly in Tally: phone wallet plus hardware signer](https://tally.lll.mk/sigly): how Tally and Sigly work together (Tally builds the send, you approve it on Sigly, the key never leaves Sigly), the two boards, and links to the Sigly site for the full story
