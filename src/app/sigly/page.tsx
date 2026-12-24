@@ -82,7 +82,7 @@ const jsonLd = {
       description: DESCRIPTION,
       inLanguage: "en",
       datePublished: "2026-12-21",
-      dateModified: "2026-12-23",
+      dateModified: "2026-12-24",
       isPartOf: { "@id": "https://tally.lll.mk/#website" },
       about: { "@id": `${URL}#sigly` },
       breadcrumb: {
@@ -164,14 +164,15 @@ export default function SiglyPage() {
             <li>
               <span className={s.specK}>Sigly</span>
               <span className={s.specV}>
-                <strong>The one with a screen.</strong> You see what you sign. Use this one for real money.
+                <strong>The one with a screen.</strong> It shows a plain SOL transfer on its own screen, so you see what you
+                sign. Keep small amounts on it for now.
               </span>
             </li>
             <li>
               <span className={s.specK}>Sigly Mini</span>
               <span className={s.specV}>
                 <strong>The thumb-sized one, no screen.</strong> You check the send in your wallet app and press one
-                button. For small amounts. Tally unlocks it with a passphrase.
+                button, so you trust your phone. Keep small amounts on it. Tally unlocks it with a passphrase.
               </span>
             </li>
           </ul>
@@ -181,6 +182,33 @@ export default function SiglyPage() {
             and you choose how fast it locks itself. The lock needs Sigly firmware{" "}
             <a href={FW} target="_blank" rel="noopener">v0.6.0</a>.
           </p>
+
+          <div className={s.limits}>
+            <div className={s.limitsTitle}>Before you put money on either board</div>
+            <ul>
+              <li>
+                Keep small amounts on either board. Neither board has memory protection out of the box, and no outside
+                security review has been done.
+              </li>
+              <li>
+                The Sigly shows a plain SOL transfer on its own screen. Anything it can&apos;t read is blocked unless you
+                switch on Unknown transactions, and then you sign without seeing the details.
+              </li>
+              <li>
+                The Sigly Mini has no screen: you trust your phone, and the 24 recovery words pass through your computer
+                at setup. A Mini set up before v0.6.0 has no passphrase.
+              </li>
+              <li>
+                A thief can copy the board&apos;s memory and guess your PIN or passphrase on their own computer, with no
+                wipe limit. Use a long one. You type it once, then the board stays open until auto-lock (1, 2, 5 or 10
+                minutes).
+              </li>
+              <li>
+                Turning on memory protection can&apos;t be undone, and the web installer can&apos;t update that board
+                afterwards. USB/JTAG stays open and secure boot is off.
+              </li>
+            </ul>
+          </div>
 
           <div className={s.limits}>
             <div className={s.limitsTitle}>Preview, test network only</div>
