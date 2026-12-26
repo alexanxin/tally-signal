@@ -164,8 +164,8 @@ export default function SiglyPage() {
             <li>
               <span className={s.specK}>Sigly</span>
               <span className={s.specV}>
-                <strong>The one with a screen.</strong> It shows a plain SOL transfer on its own screen, so you see what you
-                sign. Keep small amounts on it for now.
+                <strong>The one with a screen.</strong> It shows SOL sends, token sends and Jupiter swaps on its own screen, so you
+                see what you sign. Keep small amounts on it for now.
               </span>
             </li>
             <li>
@@ -191,16 +191,17 @@ export default function SiglyPage() {
                 security review has been done.
               </li>
               <li>
-                The Sigly shows a plain SOL transfer on its own screen. Anything it can&apos;t read is blocked unless you
-                switch on Unknown transactions, and then you sign without seeing the details.
+                The Sigly shows SOL sends, token sends and Jupiter swaps on its own screen. Anything else is blocked unless
+                you switch on Unknown transactions, and then you sign after a 3-second hold without seeing the details.
               </li>
               <li>
                 The Sigly Mini has no screen: you trust your phone, and the 24 recovery words pass through your computer
                 at setup. A Mini set up before v0.6.0 has no passphrase.
               </li>
               <li>
-                A thief can copy the board&apos;s memory and guess your PIN or passphrase on their own computer, with no
-                wipe limit. Use a long one. You type it once, then the board stays open until auto-lock (1, 2, 5 or 10
+                On the device, the Sigly wipes itself after 3 wrong tries and the Mini after 5. But a thief can copy the
+                board&apos;s memory and guess your PIN or passphrase on their own computer, where no wipe applies. Use a
+                long one. You type it once, then the board stays open until auto-lock (1, 2, 5 or 10
                 minutes).
               </li>
               <li>
