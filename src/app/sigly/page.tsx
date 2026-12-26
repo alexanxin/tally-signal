@@ -11,7 +11,7 @@ const TITLE = "Sigly in Tally: phone wallet plus hardware signer";
 const DESCRIPTION =
   "Tally is the Solana wallet on your phone. Sigly is a small hardware signer that holds your key. Tally builds the send, you approve it on Sigly.";
 
-const SITE = "https://alexanxin.github.io/esp32-solana-signer/";
+const SITE = "https://sigly.lll.mk/";
 const MINI = `${SITE}mini/`;
 const PQ = `${SITE}#post-quantum`;
 const REPO = "https://github.com/alexanxin/esp32-solana-signer";
