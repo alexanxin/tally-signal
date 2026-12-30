@@ -14,6 +14,9 @@ const DESCRIPTION =
 const SITE = "https://sigly.lll.mk/";
 const MINI = `${SITE}mini/`;
 const PQ = `${SITE}#post-quantum`;
+const PROOF = "https://github.com/alexanxin/esp32-solana-signer/tree/main/docs/pq-proof";
+const PQ_TX =
+  "https://explorer.solana.com/tx/8dba7de662d62c4ab1f935e1640ccd9f855d0998ddfdf265ae01f559dca0b60f?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com";
 const REPO = "https://github.com/alexanxin/esp32-solana-signer";
 const FW = `${REPO}/releases/tag/v0.6.0`;
 
@@ -236,7 +239,17 @@ export default function SiglyPage() {
             </li>
             <li>
               <a href={PQ} target="_blank" rel="noopener">
-                Post-quantum signing on Sigly, with the Edgenet transaction <span>github pages ↗</span>
+                Post-quantum signing on Sigly <span>github pages ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href={PQ_TX} target="_blank" rel="noopener">
+                A Sigly-signed post-quantum transaction on Edgenet, a test chain that may be reset <span>explorer ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href={PROOF} target="_blank" rel="noopener">
+                The same transaction&apos;s signed bytes, with an offline check <span>github ↗</span>
               </a>
             </li>
             <li>

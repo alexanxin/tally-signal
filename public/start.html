@@ -1778,7 +1778,7 @@
         <li><span class="spec-k">PIN</span><span class="spec-v">Letters, numbers and symbols, not four digits. Too many wrong tries on the device and it wipes itself. A copied memory can still be guessed at, so use a long PIN.</span></li>
         <li><span class="spec-k">Wallets</span><span class="spec-v">Several wallets on one Sigly, each behind its own PIN. Tally follows the one you unlock.</span></li>
         <li><span class="spec-k">Approval</span><span class="spec-v">SOL sends, token sends and Jupiter swaps show on Sigly's own screen, so a hacked phone can't change them. Anything else is blocked unless you switch on Unknown transactions. Keep small amounts on it for now.</span></li>
-        <li><span class="spec-k">Post-quantum</span><span class="spec-v"><span style="white-space: nowrap">ML-DSA-44</span> and Falcon-512 on the device. On 21 December 2026 it signed a Solana transaction on Edgenet, a test network. <a href="/sigly">How post-quantum signing works on Sigly</a>.</span></li>
+        <li><span class="spec-k">Post-quantum</span><span class="spec-v"><span style="white-space: nowrap">ML-DSA-44</span> and Falcon-512 on the device. On 21 December 2026 it signed a Solana transaction on Edgenet, a test network. Edgenet was then reset and that transaction was lost, so on 30 December 2026 it signed a new one (<a href="https://explorer.solana.com/tx/8dba7de662d62c4ab1f935e1640ccd9f855d0998ddfdf265ae01f559dca0b60f?cluster=custom&amp;customUrl=https%3A%2F%2Fedgenet.solana.com" rel="noopener">view on Edgenet, may be reset</a>). The signed bytes and an offline check are in <a href="https://github.com/alexanxin/esp32-solana-signer/tree/main/docs/pq-proof" rel="noopener">the proof folder</a>. <a href="/sigly">How post-quantum signing works on Sigly</a>.</span></li>
         <li><span class="spec-k">Alarms</span><span class="spec-v">It speaks up when something about your vault looks wrong.</span></li>
         <li><span class="spec-k">Backup</span><span class="spec-v">Standard 24 words. Your funds never depend on the device surviving.</span></li>
       </ul>
@@ -2229,7 +2229,7 @@
           <span class="roadmap-tag roadmap-tag-planned">Preview</span>
           <div class="roadmap-body">
             <div class="roadmap-title">Post-quantum sends through Sigly</div>
-            <div class="roadmap-desc">Tally 1.19.0 has a preview of post-quantum sends through Sigly. On 22 December 2026 post-quantum transfers signed on Sigly finalized on Edgenet, a test network. It is test network only, with test coins. Solana mainnet does not accept ML-DSA signatures yet. <a href="/sigly">Details</a>.</div>
+            <div class="roadmap-desc">Tally 1.19.0 has a preview of post-quantum sends through Sigly. On 21 and 22 December 2026 post-quantum transfers signed on Sigly finalized on Edgenet, a test network; Edgenet was later reset and those transactions are gone. A new one was signed on 30 December 2026 (<a href="https://github.com/alexanxin/esp32-solana-signer/tree/main/docs/pq-proof" rel="noopener">signed bytes and offline check</a>). It is test network only, with test coins. Solana mainnet does not accept ML-DSA signatures yet. <a href="/sigly">Details</a>.</div>
           </div>
         </div>
         <div class="roadmap-item">
